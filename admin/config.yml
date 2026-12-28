@@ -1,0 +1,218 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+site_url: https://demahe-crankshaft.netlify.app
+display_url: https://demahe-crankshaft.netlify.app
+logo_url: /images/logo.png
+
+collections:
+  # ==================== Products ====================
+  - name: "products"
+    label: "Products"
+    folder: "content/products"
+    create: true
+    slug: "{{brand}}-{{model}}"
+    media_folder: ""
+    public_folder: ""
+    format: "json"
+    sortable_fields: ["brand", "name", "date"]
+    view_filters:
+      - label: "Featured"
+        field: featured
+        pattern: "true"
+      - label: "Toyota"
+        field: brand
+        pattern: "Toyota"
+      - label: "BMW"
+        field: brand
+        pattern: "BMW"
+      - label: "Nissan"
+        field: brand
+        pattern: "Nissan"
+    fields:
+      - { label: "Product Name", name: "name", widget: "string" }
+      - { label: "Brand", name: "brand", widget: "select", options: ["Toyota", "BMW", "Nissan", "Ford", "Isuzu", "Mitsubishi", "Mercedes-Benz", "Volkswagen", "Mazda", "Hyundai", "Kia", "Land Rover", "Audi", "GM", "Buick", "Chevrolet"] }
+      - { label: "Model No.", name: "model", widget: "string" }
+      - { label: "OEM No.", name: "oem", widget: "string", required: false }
+      - { label: "Engine", name: "engine", widget: "string", required: false }
+      - { label: "Fits (Vehicle)", name: "fits", widget: "string", required: false }
+      - { label: "Category", name: "category", widget: "select", options: ["Crankshaft", "Connecting Rod", "Engine Parts", "Other"], default: "Crankshaft" }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Product Image", name: "image", widget: "image" }
+      - label: "Gallery Images"
+        name: "gallery"
+        widget: "list"
+        required: false
+        field: { label: Image, name: image, widget: image }
+      - { label: "Material", name: "material", widget: "string", required: false }
+      - { label: "Process", name: "process", widget: "string", required: false }
+      - { label: "Surface Treatment", name: "surface", widget: "string", required: false }
+      - { label: "Short Description", name: "excerpt", widget: "text", required: false }
+      - { label: "Full Description", name: "description", widget: "markdown", required: false }
+      - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
+      - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+
+  # ==================== Brands ====================
+  - name: "brands"
+    label: "Brands"
+    folder: "content/brands"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    fields:
+      - { label: "Brand Name", name: "name", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "Brand Logo", name: "logo", widget: "image", required: false }
+      - { label: "Description", name: "description", widget: "text", required: false }
+
+  # ==================== Pages ====================
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "Home Page"
+        name: "home"
+        file: "content/pages/home.json"
+        fields:
+          - { label: "Hero Title", name: "hero_title", widget: "string" }
+          - { label: "Hero Subtitle", name: "hero_subtitle", widget: "text" }
+          - label: "Hero Slides"
+            name: "hero_slides"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "text" }
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Button Text", name: "button_text", widget: "string" }
+              - { label: "Button Link", name: "button_link", widget: "string" }
+          - { label: "Section 1 Title", name: "section1_title", widget: "string", required: false }
+          - { label: "Section 1 Content", name: "section1_content", widget: "markdown", required: false }
+          - label: "Features"
+            name: "features"
+            widget: "list"
+            fields:
+              - { label: "Icon", name: "icon", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - { label: "About Title", name: "about_title", widget: "string", required: false }
+          - { label: "About Text", name: "about_text", widget: "markdown", required: false }
+          - { label: "About Image", name: "about_image", widget: "image", required: false }
+          - { label: "CTA Title", name: "cta_title", widget: "string" }
+          - { label: "CTA Subtitle", name: "cta_subtitle", widget: "text" }
+          - { label: "CTA Button Text", name: "cta_button_text", widget: "string" }
+          - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
+          - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
+
+      - label: "About Page"
+        name: "about"
+        file: "content/pages/about.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Page Subtitle", name: "subtitle", widget: "text" }
+          - { label: "Company Overview Title", name: "overview_title", widget: "string" }
+          - { label: "Company Overview Content", name: "overview_content", widget: "markdown" }
+          - label: "Stats"
+            name: "stats"
+            widget: "list"
+            fields:
+              - { label: "Number", name: "number", widget: "string" }
+              - { label: "Label", name: "label", widget: "string" }
+          - { label: "Core Business Title", name: "core_title", widget: "string" }
+          - { label: "Core Business Content", name: "core_content", widget: "markdown" }
+          - label: "Factory Capabilities"
+            name: "factory"
+            widget: "list"
+            fields:
+              - { label: "Icon", name: "icon", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Engineering Expertise"
+            name: "engineering"
+            widget: "list"
+            fields:
+              - { label: "Icon", name: "icon", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - label: "Quality Process"
+            name: "quality_steps"
+            widget: "list"
+            fields:
+              - { label: "Step Number", name: "step", widget: "number" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
+          - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
+
+      - label: "Contact Page"
+        name: "contact"
+        file: "content/pages/contact.json"
+        fields:
+          - { label: "Page Title", name: "title", widget: "string" }
+          - { label: "Page Subtitle", name: "subtitle", widget: "text" }
+          - { label: "Form Title", name: "form_title", widget: "string" }
+          - { label: "Form Subtitle", name: "form_subtitle", widget: "text" }
+          - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
+          - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
+
+  # ==================== News ====================
+  - name: "news"
+    label: "News"
+    folder: "content/news"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Excerpt", name: "excerpt", widget: "text", required: false }
+      - { label: "Content", name: "body", widget: "markdown" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+
+  # ==================== Settings ====================
+  - name: "settings"
+    label: "Settings"
+    files:
+      - label: "Site Settings"
+        name: "global"
+        file: "content/settings/global.json"
+        fields:
+          - { label: "Site Name", name: "site_name", widget: "string" }
+          - { label: "Site Description", name: "site_description", widget: "text" }
+          - { label: "Logo", name: "logo", widget: "image", required: false }
+          - label: "Contact Information"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Phone", name: "phone", widget: "string" }
+              - { label: "WhatsApp", name: "whatsapp", widget: "string" }
+              - { label: "Address", name: "address", widget: "text" }
+              - { label: "Working Hours", name: "working_hours", widget: "string" }
+          - label: "Social Media"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Facebook", name: "facebook", widget: "string", required: false }
+              - { label: "LinkedIn", name: "linkedin", widget: "string", required: false }
+              - { label: "Twitter", name: "twitter", widget: "string", required: false }
+              - { label: "YouTube", name: "youtube", widget: "string", required: false }
+              - { label: "Instagram", name: "instagram", widget: "string", required: false }
+          - label: "SEO"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Home Title", name: "home_title", widget: "string" }
+              - { label: "Home Description", name: "home_description", widget: "text" }
+              - { label: "Keywords", name: "keywords", widget: "string" }
+          - label: "Analytics"
+            name: "analytics"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Google Analytics ID", name: "ga_id", widget: "string", required: false }
+              - { label: "Google Ads ID", name: "ads_id", widget: "string", required: false }
+              - { label: "Facebook Pixel ID", name: "fb_pixel", widget: "string", required: false }
