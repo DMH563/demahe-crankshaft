@@ -1,0 +1,354 @@
+// ============================================
+// Demahe Crankshaft - Products Page JavaScript
+// ============================================
+
+let allProducts = [];
+let filteredProducts = [];
+let currentBrand = 'all';
+let searchQuery = '';
+let displayedCount = 9;
+const ITEMS_PER_PAGE = 9;
+
+// Initialize products page
+document.addEventListener('DOMContentLoaded', function() {
+    loadProducts();
+    
+    // Check URL params for brand filter
+    const urlParams = new URLSearchParams(window.location.search);
+    const brandParam = urlParams.get('brand');
+    if (brandParam) {
+        currentBrand = brandParam;
+    }
+});
+
+// Load products from JSON
+async function loadProducts() {
+    try {
+        const response = await fetch('data/products.json');
+        allProducts = await response.json();
+        filteredProducts = [...allProducts];
+        
+        // Initialize brand filters
+        initBrandFilters();
+        
+        // Apply initial filter if brand is set
+        if (currentBrand !== 'all') {
+            filterByBrand(currentBrand);
+        } else {
+            renderProducts();
+        }
+        
+        // Initialize search
+        initSearch();
+        
+        // Update count
+        updateProductCount();
+    } catch (error) {
+        console.error('Error loading products:', error);
+        // Fallback: try relative path
+        try {
+            const response = await fetch('../data/products.json');
+            allProducts = await response.json();
+            filteredProducts = [...allProducts];
+            initBrandFilters();
+            renderProducts();
+            initSearch();
+            updateProductCount();
+        } catch (e) {
+            console.error('Fallback also failed:', e);
+        }
+    }
+}
+
+// Get unique brands
+function getBrands() {
+    const brands = [...new Set(allProducts.map(p => p.brand))];
+    return brands.sort();
+}
+
+// Initialize brand filter buttons
+function initBrandFilters() {
+    const brands = getBrands();
+    const filterContainer = document.querySelector('.brand-filters');
+    
+    if (!filterContainer) return;
+    
+    let html = `<button class="brand-filter ${currentBrand === 'all' ? 'active' : ''}" data-brand="all">All Brands</button>`;
+    
+    brands.forEach(brand => {
+        html += `<button class="brand-filter ${currentBrand === brand ? 'active' : ''}" data-brand="${brand}">${brand}</button>`;
+    });
+    
+    filterContainer.innerHTML = html;
+    
+    // Add click events
+    document.querySelectorAll('.brand-filter').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const brand = this.dataset.brand;
+            filterByBrand(brand);
+        });
+    });
+}
+
+// Filter by brand
+function filterByBrand(brand) {
+    currentBrand = brand;
+    displayedCount = ITEMS_PER_PAGE;
+    
+    // Update active button
+    document.querySelectorAll('.brand-filter').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.brand === brand);
+    });
+    
+    // Apply filters
+    applyFilters();
+}
+
+// Initialize search
+function initSearch() {
+    const searchInput = document.querySelector('.search-box input');
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            searchQuery = this.value.toLowerCase();
+            displayedCount = ITEMS_PER_PAGE;
+            applyFilters();
+        });
+    }
+}
+
+// Apply all filters
+function applyFilters() {
+    filteredProducts = allProducts.filter(product => {
+        // Brand filter
+        if (currentBrand !== 'all' && product.brand !== currentBrand) {
+            return false;
+        }
+        
+        // Search filter
+        if (searchQuery) {
+            const searchFields = [
+                product.name,
+                product.model,
+                product.oem,
+                product.engine,
+                product.fits,
+                product.brand
+            ].join(' ').toLowerCase();
+            
+            if (!searchFields.includes(searchQuery)) {
+                return false;
+            }
+        }
+        
+        return true;
+    });
+    
+    renderProducts();
+    updateProductCount();
+}
+
+// Render products grid
+function renderProducts() {
+    const grid = document.querySelector('.products-grid');
+    if (!grid) return;
+    
+    const productsToShow = filteredProducts.slice(0, displayedCount);
+    
+    if (productsToShow.length === 0) {
+        grid.innerHTML = `
+            <div class="no-results" style="grid-column: 1/-1;">
+                <i class="fas fa-search"></i>
+                <h3>No products found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        `;
+        document.querySelector('.load-more')?.remove();
+        return;
+    }
+    
+    let html = '';
+    
+    productsToShow.forEach(product => {
+        html += `
+            <div class="product-card" onclick="openProductModal(${product.id})">
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}" loading="lazy">
+                    ${product.featured ? '<span class="product-badge">Featured</span>' : ''}
+                </div>
+                <div class="product-info">
+                    <span class="product-brand">${product.brand}</span>
+                    <h3 class="product-name">${product.name}</h3>
+                    <p class="product-oem">OEM: ${product.oem}</p>
+                    <p class="product-engine">🔧 ${product.engine}</p>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); window.location.href='contact.html?product=${encodeURIComponent(product.name)}&oem=${product.oem}'">
+                            <i class="fas fa-envelope"></i>
+                            Get Quote
+                        </button>
+                        <button class="btn btn-outline btn-sm" onclick="openProductModal(${product.id}); event.stopPropagation();">
+                            <i class="fas fa-eye"></i>
+                            Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    grid.innerHTML = html;
+    
+    // Show/hide load more button
+    const loadMoreBtn = document.querySelector('.load-more button');
+    if (loadMoreBtn) {
+        if (displayedCount >= filteredProducts.length) {
+            loadMoreBtn.style.display = 'none';
+        } else {
+            loadMoreBtn.style.display = 'inline-flex';
+        }
+    }
+}
+
+// Update product count
+function updateProductCount() {
+    const countEl = document.querySelector('.products-count');
+    if (countEl) {
+        countEl.textContent = `Showing ${Math.min(displayedCount, filteredProducts.length)} of ${filteredProducts.length} products`;
+    }
+}
+
+// Load more products
+function loadMore() {
+    displayedCount += ITEMS_PER_PAGE;
+    renderProducts();
+    updateProductCount();
+}
+
+// Open product modal
+function openProductModal(productId) {
+    const product = allProducts.find(p => p.id === productId);
+    if (!product) return;
+    
+    const modalHtml = `
+        <div class="modal-overlay active" onclick="closeModal(event)">
+            <div class="modal" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-content">
+                    <div class="modal-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="modal-info">
+                        <span class="product-brand">${product.brand}</span>
+                        <h2>${product.name}</h2>
+                        
+                        <div class="modal-specs">
+                            <div class="modal-spec-item">
+                                <span class="modal-spec-label">Model:</span>
+                                <span class="modal-spec-value">${product.model}</span>
+                            </div>
+                            <div class="modal-spec-item">
+                                <span class="modal-spec-label">OEM No.:</span>
+                                <span class="modal-spec-value">${product.oem}</span>
+                            </div>
+                            <div class="modal-spec-item">
+                                <span class="modal-spec-label">Engine:</span>
+                                <span class="modal-spec-value">${product.engine}</span>
+                            </div>
+                            <div class="modal-spec-item">
+                                <span class="modal-spec-label">Fits:</span>
+                                <span class="modal-spec-value">${product.fits}</span>
+                            </div>
+                            <div class="modal-spec-item">
+                                <span class="modal-spec-label">Material:</span>
+                                <span class="modal-spec-value">${product.material}</span>
+                            </div>
+                            <div class="modal-spec-item">
+                                <span class="modal-spec-label">Process:</span>
+                                <span class="modal-spec-value">${product.process}</span>
+                            </div>
+                        </div>
+                        
+                        <p class="modal-description">${product.description}</p>
+                        
+                        <div style="display: flex; gap: 10px; margin-top: 20px;">
+                            <a href="contact.html?product=${encodeURIComponent(product.name)}&oem=${product.oem}" class="btn btn-primary" style="flex:1;">
+                                <i class="fas fa-envelope"></i>
+                                Get Quote
+                            </a>
+                            <a href="https://wa.me/8618937851777?text=Hi%2C%20I%27m%20interested%20in%20${encodeURIComponent(product.name)}%20(${product.oem})" target="_blank" class="btn btn-outline" style="flex:1;">
+                                <i class="fab fa-whatsapp"></i>
+                                WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Remove existing modal
+    const existingModal = document.querySelector('.modal-overlay');
+    if (existingModal) existingModal.remove();
+    
+    // Add new modal
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    document.body.style.overflow = 'hidden';
+}
+
+// Close modal
+function closeModal(event) {
+    if (event && event.target !== event.currentTarget) return;
+    
+    const modal = document.querySelector('.modal-overlay');
+    if (modal) {
+        modal.classList.remove('active');
+        setTimeout(() => {
+            modal.remove();
+            document.body.style.overflow = '';
+        }, 300);
+    }
+}
+
+// Close modal on ESC key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeModal();
+    }
+});
+
+// Featured products for home page
+function renderFeaturedProducts(containerId, count = 6) {
+    const container = document.getElementById(containerId);
+    if (!container || allProducts.length === 0) return;
+    
+    const featured = allProducts.filter(p => p.featured).slice(0, count);
+    
+    let html = '';
+    featured.forEach(product => {
+        html += `
+            <div class="product-card" onclick="window.location.href='products.html?brand=${product.brand}'">
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}" loading="lazy">
+                    <span class="product-badge">Featured</span>
+                </div>
+                <div class="product-info">
+                    <span class="product-brand">${product.brand}</span>
+                    <h3 class="product-name">${product.name}</h3>
+                    <p class="product-oem">OEM: ${product.oem}</p>
+                    <p class="product-engine">🔧 ${product.engine}</p>
+                </div>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+// Make functions globally available
+window.openProductModal = openProductModal;
+window.closeModal = closeModal;
+window.loadMore = loadMore;
+window.filterByBrand = filterByBrand;
+window.renderFeaturedProducts = renderFeaturedProducts;
