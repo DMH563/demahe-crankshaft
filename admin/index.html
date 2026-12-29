@@ -41,6 +41,26 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        .login-help {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 400px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .login-help h3 {
+            margin: 0 0 10px 0;
+            color: #1a5276;
+        }
+        .login-help code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 13px;
+        }
     </style>
 </head>
 <body>
@@ -48,48 +68,78 @@
         <h2>Demahe CMS Admin</h2>
         <div class="spinner"></div>
         <p>Loading admin panel...</p>
+        <div class="login-help" id="help" style="display:none;">
+            <h3>Login Info</h3>
+            <p>Email: <code>admin@demahe.com</code></p>
+            <p>Password: <code>Dmh131458.</code></p>
+            <p style="color:#999;font-size:12px;">If login popup doesn't appear, please refresh the page.</p>
+        </div>
     </div>
 
     <!-- Netlify Identity Widget -->
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     
-    <!-- Initialize Identity with correct endpoint -->
+    <!-- Initialize Identity with explicit API URL -->
     <script>
+        // Get the identity endpoint from current domain
+        var identityUrl = window.location.origin + '/.netlify/identity';
+        
         if (window.netlifyIdentity) {
+            window.netlifyIdentity.init({
+                APIUrl: identityUrl,
+                namePlaceholder: "Your Name",
+                locale: "en"
+            });
+            
             window.netlifyIdentity.on('init', function(user) {
-                console.log('Identity initialized, user:', user ? user.email : 'not logged in');
+                console.log('Identity initialized');
+                if (!user) {
+                    // Auto-open login modal
+                    setTimeout(function() {
+                        window.netlifyIdentity.open('login');
+                        document.getElementById('help').style.display = 'block';
+                    }, 500);
+                }
+            });
+            
+            window.netlifyIdentity.on('login', function(user) {
+                console.log('Logged in:', user.email);
+                window.location.reload();
+            });
+            
+            window.netlifyIdentity.on('logout', function() {
+                console.log('Logged out');
+                window.location.reload();
+            });
+            
+            window.netlifyIdentity.on('error', function(err) {
+                console.error('Identity error:', err);
             });
         }
         
-        // Handle invite links - open modal automatically
+        // Handle invite links
         if (window.location.hash && window.location.hash.indexOf('invite_token') > -1) {
             if (window.netlifyIdentity) {
-                window.netlifyIdentity.open('signup');
+                window.netlifyIdentity.on('init', function() {
+                    window.netlifyIdentity.open('signup');
+                });
             }
         }
         
         // Handle password recovery links
         if (window.location.hash && window.location.hash.indexOf('recovery_token') > -1) {
             if (window.netlifyIdentity) {
-                window.netlifyIdentity.open();
+                window.netlifyIdentity.on('init', function() {
+                    window.netlifyIdentity.open();
+                });
             }
-        }
-        
-        // On login, redirect to admin
-        if (window.netlifyIdentity) {
-            window.netlifyIdentity.on('login', function(user) {
-                window.location.href = '/admin/';
-            });
-            window.netlifyIdentity.on('logout', function() {
-                window.location.href = '/admin/';
-            });
         }
     </script>
     
-    <!-- Netlify CMS from jsDelivr (more reliable than unpkg in China) -->
+    <!-- Netlify CMS from jsDelivr (more reliable) -->
     <script src="https://cdn.jsdelivr.net/npm/netlify-cms@2.10.192/dist/netlify-cms.min.js"></script>
     
-    <!-- Fallback: if jsDelivr fails, try another CDN -->
+    <!-- Fallback: try cdnjs -->
     <script>
         setTimeout(function() {
             if (typeof CMS === 'undefined') {
@@ -100,18 +150,25 @@
                 
                 script.onload = function() {
                     console.log('CMS loaded from cdnjs');
-                    document.getElementById('loading').style.display = 'none';
-                };
-                
-                script.onerror = function() {
-                    console.log('cdnjs also failed');
-                    document.getElementById('loading').innerHTML = 
-                        '<h2>Loading Failed</h2><p>Please check your internet connection and refresh the page.</p>';
+                    checkLogin();
                 };
             } else {
-                document.getElementById('loading').style.display = 'none';
+                checkLogin();
             }
-        }, 5000);
+        }, 3000);
+        
+        function checkLogin() {
+            document.getElementById('loading').style.display = 'none';
+            if (window.netlifyIdentity && window.netlifyIdentity.currentUser()) {
+                // Already logged in, CMS should show
+            } else {
+                // Not logged in, show login modal
+                if (window.netlifyIdentity) {
+                    window.netlifyIdentity.open('login');
+                    document.getElementById('help').style.display = 'block';
+                }
+            }
+        }
     </script>
 </body>
 </html>
