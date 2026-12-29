@@ -2011,8 +2011,6 @@
     { slug: 'about', path: 'core.image', label: '关于页 · 核心业务配图', note: '' }
   ];
 
-  var imgQuery = '';
-
   function ensureImages() {
     if (S.data.images) return Promise.resolve(S.data.images);
     return rawJSON('content/settings/images.json').then(function (d) {
@@ -2079,18 +2077,6 @@
     }).catch(function (e) { toast('保存失败：' + e.message, 'err'); });
   }
 
-  function saveProductImage(p, src) {
-    p.image = src;
-    if (PREVIEW) { toast('预览模式：未保存'); renderView('images'); return Promise.resolve(); }
-    return api('/api/content', {
-      method: 'POST',
-      body: { action: 'save', type: 'product', slug: p.slug, data: productPayload(p), label: p.name }
-    }).then(function () {
-      toast('产品图已更新', 'ok');
-      renderView('images');
-    }).catch(function (e) { toast('保存失败：' + e.message, 'err'); });
-  }
-
   function applyMedia(target, src) {
     if (!target) return Promise.resolve();
     if (target.indexOf('bg:') === 0) {
@@ -2104,11 +2090,6 @@
       return savePageImage(rest.slice(0, i), rest.slice(i + 1), src);
     }
     if (target === 'logo') return saveLogoImage(src);
-    if (target.indexOf('product:') === 0) {
-      var slug = target.slice(8);
-      var p = (S.data.products || []).filter(function (x) { return x.slug === slug; })[0];
-      if (p) return saveProductImage(p, src);
-    }
     return Promise.resolve();
   }
 
@@ -2122,23 +2103,6 @@
         (src ? '<button class="btn sm ghost" data-media-clear="' + esc(opts.target) + '">恢复默认</button>' : '') +
       '</div>' +
     '</div>';
-  }
-
-  function prodGridHTML() {
-    var q = imgQuery.toLowerCase();
-    var list = (S.data.products || []).filter(function (p) {
-      if (!q) return true;
-      return (String(p.name) + ' ' + String(p.brand) + ' ' + String(p.model)).toLowerCase().indexOf(q) >= 0;
-    });
-    if (!list.length) return '<div class="empty">没有匹配的产品</div>';
-    return '<div class="media-prod-grid">' + list.map(function (p) {
-      var src = imgSrc(p.image);
-      return '<div class="media-prod">' +
-        '<div class="ph"' + (src ? ' style="background-image:url(\'' + esc(src) + '\')"' : '') + '></div>' +
-        '<b title="' + esc(p.name) + '">' + esc(p.name) + '</b>' +
-        '<label class="btn sm up">换图<input type="file" accept="image/*" data-media="product:' + esc(p.slug) + '"></label>' +
-      '</div>';
-    }).join('') + '</div>';
   }
 
   function imagesView() {
@@ -2170,22 +2134,10 @@
         '<div class="media-list" style="padding:14px">' + photoTiles + '</div></div>' +
 
       '<div class="card"><div class="card-head"><h2>站点标识</h2><span class="hint">建议透明底 PNG，高度不低于 80px</span></div>' +
-        '<div class="media-list" style="padding:14px">' + mediaTile({ src: logo, label: '网站 Logo', note: '显示在页头左侧与页脚', target: 'logo' }) + '</div></div>' +
-
-      '<div class="card"><div class="card-head"><h2>产品图片</h2><span class="hint">共 ' + (S.data.products || []).length + ' 款，建议 800×800 正方形</span>' +
-        '<div class="spacer"></div>' +
-        '<div class="search"><span class="mag">🔍</span><input id="img-search" placeholder="搜索产品 / 品牌" value="' + esc(imgQuery) + '"></div>' +
-      '</div><div id="img-prod-grid">' + prodGridHTML() + '</div></div>';
+        '<div class="media-list" style="padding:14px">' + mediaTile({ src: logo, label: '网站 Logo', note: '显示在页头左侧与页脚', target: 'logo' }) + '</div></div>';
   }
 
   function bindImages(root) {
-    var search = $('#img-search', root);
-    if (search) search.oninput = function () {
-      imgQuery = search.value.trim();
-      var grid = $('#img-prod-grid', root);
-      if (grid) grid.innerHTML = prodGridHTML();
-    };
-
     root.addEventListener('change', function (e) {
       var input = e.target;
       if (!input || input.tagName !== 'INPUT' || !input.getAttribute('data-media')) return;
