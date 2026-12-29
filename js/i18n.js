@@ -124,13 +124,26 @@
     }
 
     function switchLinks() {
-        const file = (location.pathname.split('/').pop() || 'index.html').split('?')[0] || 'index.html';
-        const prefix = { en: '', zh: 'zh/', ar: 'ar/' };
-        const self = LANG === 'en' ? '' : '../';
+        const path = location.pathname;
+        const m = path.match(/\/(products|about|contact)(\.html)?$/);
+        const page = m ? '/' + m[1] : '/';
+
+        // 本地以 file:// 打开时无法使用根路径，退回相对路径
+        if (location.protocol === 'file:') {
+            const file = (path.split('/').pop() || 'index.html').split('?')[0] || 'index.html';
+            const prefix = { en: '', zh: 'zh/', ar: 'ar/' };
+            const self = LANG === 'en' ? '' : '../';
+            return {
+                en: LANG === 'en' ? file : self + file,
+                zh: LANG === 'zh' ? file : (LANG === 'en' ? prefix.zh : self + prefix.zh) + file,
+                ar: LANG === 'ar' ? file : (LANG === 'en' ? prefix.ar : self + prefix.ar) + file
+            };
+        }
+
         return {
-            en: LANG === 'en' ? file : self + file,
-            zh: LANG === 'zh' ? file : (LANG === 'en' ? prefix.zh : self + prefix.zh) + file,
-            ar: LANG === 'ar' ? file : (LANG === 'en' ? prefix.ar : self + prefix.ar) + file
+            en: page,
+            zh: '/zh' + page,
+            ar: '/ar' + page
         };
     }
 

@@ -9,7 +9,7 @@ let currentBrand = 'all';
 let searchQuery = '';
 let displayedCount = 9;
 const ITEMS_PER_PAGE = 9;
-const t = window.t || ((k) => k);
+const T = window.t || ((k) => k);
 
 function slugifyProduct(p) {
     return String(`${p.brand || ''}-${p.model || p.name || ''}`)
@@ -117,7 +117,7 @@ function initBrandFilters() {
     
     if (!filterContainer) return;
     
-    let html = `<button class="brand-filter ${currentBrand === 'all' ? 'active' : ''}" data-brand="all">${t('products.all')}</button>`;
+    let html = `<button class="brand-filter ${currentBrand === 'all' ? 'active' : ''}" data-brand="all">${T('products.all')}</button>`;
     
     brands.forEach(brand => {
         html += `<button class="brand-filter ${currentBrand === brand ? 'active' : ''}" data-brand="${brand}">${brand}</button>`;
@@ -203,8 +203,8 @@ function renderProducts() {
         grid.innerHTML = `
             <div class="no-results" style="grid-column: 1/-1;">
                 <i class="fas fa-search"></i>
-                <h3>${t('products.none')}</h3>
-                <p>${t('products.noneTip')}</p>
+                <h3>${T('products.none')}</h3>
+                <p>${T('products.noneTip')}</p>
             </div>
         `;
         document.querySelector('.load-more')?.remove();
@@ -218,7 +218,7 @@ function renderProducts() {
             <div class="product-card" onclick="openProductModal(${product.id})">
                 <div class="product-image">
                     <img src="${product.image}" alt="${product.name}" loading="lazy">
-                    ${product.featured ? `<span class="product-badge">${t('products.featured')}</span>` : ''}
+                    ${product.featured ? `<span class="product-badge">${T('products.featured')}</span>` : ''}
                 </div>
                 <div class="product-info">
                     <span class="product-brand">${product.brand}</span>
@@ -228,11 +228,11 @@ function renderProducts() {
                     <div class="product-actions">
                         <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); trackAndQuote(${product.id})">
                             <i class="fas fa-envelope"></i>
-                            ${t('products.quote')}
+                            ${T('products.quote')}
                         </button>
                         <button class="btn btn-outline btn-sm" onclick="openProductModal(${product.id}); event.stopPropagation();">
                             <i class="fas fa-eye"></i>
-                            ${t('products.details')}
+                            ${T('products.details')}
                         </button>
                     </div>
                 </div>
@@ -257,7 +257,7 @@ function renderProducts() {
 function updateProductCount() {
     const countEl = document.querySelector('.products-count');
     if (countEl) {
-        countEl.textContent = t('products.showing', { shown: Math.min(displayedCount, filteredProducts.length), total: filteredProducts.length });
+        countEl.textContent = T('products.showing', { shown: Math.min(displayedCount, filteredProducts.length), total: filteredProducts.length });
     }
 }
 
@@ -291,27 +291,27 @@ function openProductModal(productId) {
                         
                         <div class="modal-specs">
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">${t('products.model')}</span>
+                                <span class="modal-spec-label">${T('products.model')}</span>
                                 <span class="modal-spec-value">${product.model}</span>
                             </div>
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">${t('products.oem')}</span>
+                                <span class="modal-spec-label">${T('products.oem')}</span>
                                 <span class="modal-spec-value">${product.oem}</span>
                             </div>
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">${t('products.engine')}</span>
+                                <span class="modal-spec-label">${T('products.engine')}</span>
                                 <span class="modal-spec-value">${product.engine}</span>
                             </div>
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">${t('products.fits')}</span>
+                                <span class="modal-spec-label">${T('products.fits')}</span>
                                 <span class="modal-spec-value">${product.fits}</span>
                             </div>
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">${t('products.material')}</span>
+                                <span class="modal-spec-label">${T('products.material')}</span>
                                 <span class="modal-spec-value">${product.material}</span>
                             </div>
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">${t('products.process')}</span>
+                                <span class="modal-spec-label">${T('products.process')}</span>
                                 <span class="modal-spec-value">${product.process}</span>
                             </div>
                         </div>
@@ -321,9 +321,9 @@ function openProductModal(productId) {
                         <div style="display: flex; gap: 10px; margin-top: 20px;">
                             <a href="contact.html?product=${encodeURIComponent(product.name)}&oem=${product.oem}" onclick="if(window.DemaheTrack) window.DemaheTrack.quote(allProducts.find(p => p.id === ${product.id}))" class="btn btn-primary" style="flex:1;">
                                 <i class="fas fa-envelope"></i>
-                                ${t('products.quote')}
+                                ${T('products.quote')}
                             </a>
-                            <a href="https://wa.me/8618937851777?text=${encodeURIComponent(t('wa.text', { name: product.name, oem: product.oem || '' }))}" target="_blank" class="btn btn-outline" style="flex:1;">
+                            <a href="https://wa.me/8618937851777?text=${encodeURIComponent(T('wa.text', { name: product.name, oem: product.oem || '' }))}" target="_blank" class="btn btn-outline" style="flex:1;">
                                 <i class="fab fa-whatsapp"></i>
                                 WhatsApp
                             </a>
@@ -378,7 +378,7 @@ function renderFeaturedProducts(containerId, count = 6) {
             <div class="product-card" onclick="window.location.href='products.html?brand=${encodeURIComponent(product.brand)}'">
                 <div class="product-image">
                     <img src="${product.image}" alt="${product.name}" loading="lazy">
-                    <span class="product-badge">${t('products.featured')}</span>
+                    <span class="product-badge">${T('products.featured')}</span>
                 </div>
                 <div class="product-info">
                     <span class="product-brand">${product.brand}</span>
@@ -388,7 +388,7 @@ function renderFeaturedProducts(containerId, count = 6) {
                     <div class="product-actions">
                         <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); trackAndQuote(${product.id})">
                             <i class="fas fa-envelope"></i>
-                            ${t('products.quote')}
+                            ${T('products.quote')}
                         </button>
                     </div>
                 </div>
