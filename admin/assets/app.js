@@ -76,7 +76,7 @@
     user: null,
     view: '',
     index: null,
-    data: { products: [], brands: [], pages: {}, settings: {} },
+    data: { products: [], brands: [], pages: {}, pagesI18n: {}, settings: {} },
     loaded: false,
     inquiries: null,
     hot: null,
@@ -88,6 +88,7 @@
     prodStatus: 'all',
     selected: {},
     pageSlug: 'home',
+    pageLang: 'en',
     pageDraft: null,
     pageDirty: false,
     pageOpen: {},
@@ -219,9 +220,10 @@
           });
         })),
         Promise.all(pageSlugs.map(function (slug) {
-          return rawJSON('content/pages/' + slug + '.json').then(function (d) {
-            return { slug: slug, data: d };
-          });
+          return Promise.all(['en', 'zh', 'ar'].map(function (lang) {
+            var file = 'content/pages/' + slug + (lang === 'en' ? '' : '.' + lang) + '.json';
+            return rawJSON(file).then(function (d) { return { slug: slug, lang: lang, data: d }; });
+          }));
         })),
         rawJSON('content/settings/global.json')
       ]);
@@ -233,7 +235,14 @@
         return String(a.name).localeCompare(String(b.name));
       });
       S.data.pages = {};
-      res[2].forEach(function (p) { if (p.data) S.data.pages[p.slug] = p.data; });
+      S.data.pagesI18n = {};
+      res[2].forEach(function (group) {
+        group.forEach(function (p) {
+          if (!p.data) return;
+          if (p.lang === 'en') S.data.pages[p.slug] = p.data;
+          S.data.pagesI18n[p.slug + '.' + p.lang] = p.data;
+        });
+      });
       S.data.settings = res[3] || {};
       S.loaded = true;
       updateCounts();
@@ -719,6 +728,14 @@
       { k: 'description', label: '详细介绍', type: 'textarea', rows: 5 },
       { k: 'seo_title', label: 'SEO 标题', type: 'text' },
       { k: 'seo_description', label: 'SEO 描述', type: 'textarea', rows: 3 }
+    ] },
+    { title: '多语言文案（中文 / 阿拉伯语）', fields: [
+      { k: 'name_zh', label: '中文产品名称', type: 'text', help: '留空则前台显示英文名称' },
+      { k: 'excerpt_zh', label: '中文简短描述', type: 'textarea', rows: 2 },
+      { k: 'description_zh', label: '中文详细介绍', type: 'textarea', rows: 3 },
+      { k: 'name_ar', label: '阿拉伯语产品名称', type: 'text', help: '留空则前台显示英文名称' },
+      { k: 'excerpt_ar', label: '阿拉伯语简短描述', type: 'textarea', rows: 2 },
+      { k: 'description_ar', label: '阿拉伯语详细介绍', type: 'textarea', rows: 3 }
     ] }
   ];
 
@@ -1147,7 +1164,7 @@
       if (S.prodStatus === 'featured' && !p.featured) return false;
       if (S.prodQuery) {
         var q = S.prodQuery.toLowerCase();
-        var hay = [p.name, p.model, p.oem, p.engine, p.fits, p.brand].join(' ').toLowerCase();
+        var hay = [p.name, p.model, p.oem, p.engine, p.fits, p.brand, p.name_zh, p.name_ar].join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -1324,7 +1341,7 @@
       if (S.prodStatus === 'featured' && !p.featured) return false;
       if (S.prodQuery) {
         var q = S.prodQuery.toLowerCase();
-        var hay = [p.name, p.model, p.oem, p.engine, p.fits, p.brand].join(' ').toLowerCase();
+        var hay = [p.name, p.model, p.oem, p.engine, p.fits, p.brand, p.name_zh, p.name_ar].join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -1334,7 +1351,8 @@
   function productPayload(p) {
     var out = {};
     ['name', 'brand', 'model', 'oem', 'engine', 'fits', 'category', 'material', 'process', 'surface',
-      'excerpt', 'description', 'seo_title', 'seo_description', 'image'].forEach(function (k) {
+      'excerpt', 'description', 'seo_title', 'seo_description', 'image',
+      'name_zh', 'excerpt_zh', 'description_zh', 'name_ar', 'excerpt_ar', 'description_ar'].forEach(function (k) {
       out[k] = p[k] == null ? '' : p[k];
     });
     out.published = p.published !== false;
@@ -1412,7 +1430,8 @@
     var draft = isNew ? {
       name: '', brand: 'Toyota', model: '', oem: '', engine: '', fits: '', category: 'Crankshaft',
       published: true, featured: false, image: '', gallery: [], material: '', process: '', surface: '',
-      excerpt: '', description: '', seo_title: '', seo_description: '', date: new Date().toISOString()
+      excerpt: '', description: '', seo_title: '', seo_description: '', date: new Date().toISOString(),
+      name_zh: '', excerpt_zh: '', description_zh: '', name_ar: '', excerpt_ar: '', description_ar: ''
     } : clone(product);
 
     var renderBody = function () {
@@ -1662,15 +1681,29 @@
   }
 
   /* ================= 视图：页面管理 ================= */
+  var PAGE_LANGS = [
+    { code: 'en', label: 'English', sub: '英文' },
+    { code: 'zh', label: '中文', sub: '简体中文' },
+    { code: 'ar', label: 'العربية', sub: '阿拉伯语' }
+  ];
+
+  function pageSource(slug, lang) {
+    var key = slug + '.' + lang;
+    if (S.data.pagesI18n[key]) return S.data.pagesI18n[key];
+    // 译文尚未建立时以英文内容作为底稿，便于直接在原文上翻译
+    return lang === 'en' ? {} : (S.data.pages[slug] || {});
+  }
+
   function pagesView() {
     var schema = PAGE_SCHEMAS[S.pageSlug] || [];
-    if (!S.pageDraft || S.pageDraft.__slug !== S.pageSlug) {
-      S.pageDraft = clone(S.data.pages[S.pageSlug] || {});
+    if (!S.pageDraft || S.pageDraft.__slug !== S.pageSlug || S.pageDraft.__lang !== S.pageLang) {
+      S.pageDraft = clone(pageSource(S.pageSlug, S.pageLang));
       S.pageDraft.__slug = S.pageSlug;
+      S.pageDraft.__lang = S.pageLang;
       S.pageDirty = false;
-      S.pageOpen = { [S.pageSlug]: { [schema[0] ? schema[0].key : '']: true } };
+      S.pageOpen = { [S.pageSlug + '.' + S.pageLang]: { [schema[0] ? schema[0].key : '']: true } };
     }
-    var openSet = S.pageOpen[S.pageSlug] || {};
+    var openSet = S.pageOpen[S.pageSlug + '.' + S.pageLang] || {};
     var sections = schema.map(function (s, i) { return Object.assign({}, s, { no: i + 1 }); });
     S.sections = sections;
 
@@ -1683,16 +1716,33 @@
       return '<button data-page="' + m.slug + '" class="' + (S.pageSlug === m.slug ? 'on' : '') + '">' + m.icon + ' ' + m.label + '</button>';
     }).join('');
 
+    var langTabs = PAGE_LANGS.map(function (l) {
+      return '<button data-lang="' + l.code + '" class="' + (S.pageLang === l.code ? 'on' : '') + '">' + l.label + '</button>';
+    }).join('');
+
     var body = sections.map(function (s) {
       return pageSectionHTML(s, S.pageDraft, !!openSet[s.key]);
     }).join('');
 
+    var curPage = (PAGE_META.filter(function (m) { return m.slug === S.pageSlug; })[0] || {}).label || '';
+    var curLang = (PAGE_LANGS.filter(function (l) { return l.code === S.pageLang; })[0] || {}).sub || '';
+    var langHint = S.pageLang === 'en'
+      ? '保存后写入 content/pages/' + S.pageSlug + '.json，英文站点立即生效。'
+      : '保存后写入 content/pages/' + S.pageSlug + '.' + S.pageLang + '.json，' + (S.pageLang === 'zh' ? '/zh/' : '/ar/') + ' 站点立即生效。';
+    var missing = S.pageLang !== 'en' && !S.data.pagesI18n[S.pageSlug + '.' + S.pageLang];
+
     return '' +
       '<div class="page-head">' +
         '<div><h1>📄 页面管理 <span class="en">Pages</span></h1>' +
-        '<div class="desc">按前台版块逐块修改文案与图片，保存后自动发布。当前：' + esc((PAGE_META.filter(function (m) { return m.slug === S.pageSlug; })[0] || {}).label || '') + '</div></div>' +
+        '<div class="desc">按前台版块逐块修改文案与图片，保存后自动发布。当前：' + esc(curPage) + ' · ' + esc(curLang) + '</div></div>' +
       '</div>' +
-      '<div class="seg" id="page-tabs" style="margin-bottom:16px">' + tabs + '</div>' +
+      '<div class="seg" id="page-tabs" style="margin-bottom:10px">' + tabs + '</div>' +
+      '<div class="langbar">' +
+        '<span class="lb-label">编辑语言</span>' +
+        '<div class="seg" id="page-lang-tabs">' + langTabs + '</div>' +
+        '<span class="lb-hint">' + esc(langHint) + '</span>' +
+      '</div>' +
+      (missing ? '<div class="notice">该页面还没有 ' + esc(curLang) + ' 内容，已载入英文原文作为底稿，翻译后保存即可生成对应语言文件。</div>' : '') +
       '<div id="page-form">' + body + '</div>' +
       '<div class="savebar">' +
         '<span class="state' + (S.pageDirty ? ' dirty' : '') + '">' + (S.pageDirty ? '有未保存的修改' : '所有修改已保存') + '</span>' +
@@ -1766,6 +1816,23 @@
       } else go();
     };
 
+    var langTabs = $('#page-lang-tabs', root);
+    if (langTabs) langTabs.onclick = function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      var lang = b.getAttribute('data-lang');
+      if (lang === S.pageLang) return;
+      var go = function () {
+        S.pageLang = lang;
+        S.pageDraft = null;
+        renderView('pages');
+      };
+      if (S.pageDirty) {
+        confirmDialog({ title: '放弃未保存的修改？', text: '切换编辑语言后，当前语言尚未保存的修改将丢失。', okText: '放弃并切换', danger: true })
+          .then(function (ok) { if (ok) go(); });
+      } else go();
+    };
+
     var form = $('#page-form', root);
     if (form) {
       bindForm(form, S.pageDraft, function () {
@@ -1782,8 +1849,9 @@
           var acc = head.parentElement;
           acc.classList.toggle('open');
           var key = acc.getAttribute('data-acc');
-          if (!S.pageOpen[S.pageSlug]) S.pageOpen[S.pageSlug] = {};
-          S.pageOpen[S.pageSlug][key] = acc.classList.contains('open');
+          var store = S.pageSlug + '.' + S.pageLang;
+          if (!S.pageOpen[store]) S.pageOpen[store] = {};
+          S.pageOpen[store][key] = acc.classList.contains('open');
         }
       });
     }
@@ -1792,8 +1860,11 @@
     if (save) save.onclick = function () {
       var data = clone(S.pageDraft);
       delete data.__slug;
+      delete data.__lang;
+      var storeKey = S.pageSlug + '.' + S.pageLang;
       if (PREVIEW) {
-        S.data.pages[S.pageSlug] = data;
+        if (S.pageLang === 'en') S.data.pages[S.pageSlug] = data;
+        S.data.pagesI18n[storeKey] = data;
         S.pageDirty = false;
         renderView('pages');
         toast('预览模式：已保存到本地');
@@ -1803,9 +1874,10 @@
       save.textContent = '保存中…';
       api('/api/content', {
         method: 'POST',
-        body: { action: 'save', type: 'page', slug: S.pageSlug, data: data, label: S.pageSlug }
+        body: { action: 'save', type: 'page', slug: S.pageSlug, lang: S.pageLang, data: data, label: S.pageSlug }
       }).then(function () {
-        S.data.pages[S.pageSlug] = data;
+        if (S.pageLang === 'en') S.data.pages[S.pageSlug] = data;
+        S.data.pagesI18n[storeKey] = data;
         S.pageDirty = false;
         renderView('pages');
         toast('页面已保存，约 1 分钟后前台生效', 'ok');

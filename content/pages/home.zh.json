@@ -1,0 +1,95 @@
+{
+  "seo": {
+    "title": "德马赫 - 专业曲轴制造商 | 丰田、宝马、日产、福特、大众",
+    "description": "德马赫（河南）动力科技有限公司 - 19 年以上高品质曲轴制造经验，服务丰田、宝马、日产、福特、大众、马自达、五十铃、三菱等品牌。",
+    "keywords": "曲轴, 发动机配件, 汽车配件, 丰田曲轴, 宝马曲轴, 日产曲轴, 福特曲轴, 柴油机曲轴, 锻造曲轴"
+  },
+  "hero": {
+    "title": "为全球汽车品牌提供<span>高品质曲轴</span>",
+    "subtitle": "19 年以上制造经验，50 余款型号覆盖丰田、宝马、日产、福特、大众、马自达、五十铃、三菱等品牌，以 OEM 品质与有竞争力的价格服务全球客户。",
+    "primary_text": "浏览产品",
+    "primary_link": "products.html",
+    "secondary_text": "获取报价",
+    "secondary_link": "contact.html",
+    "image": "images/crankshaft-1.jpg"
+  },
+  "stats": [
+    {
+      "number": "19",
+      "suffix": "+",
+      "label": "行业经验"
+    },
+    {
+      "number": "50",
+      "suffix": "+",
+      "label": "产品型号"
+    },
+    {
+      "number": "15",
+      "suffix": "+",
+      "label": "服务品牌"
+    },
+    {
+      "number": "100",
+      "suffix": "%",
+      "label": "品质保障"
+    }
+  ],
+  "featured": {
+    "title": "精选曲轴",
+    "subtitle": "全球客户信赖的热销曲轴型号",
+    "count": 6
+  },
+  "features": {
+    "title": "为什么选择德马赫",
+    "subtitle": "我们致力于提供最高品质的曲轴与完善的服务",
+    "items": [
+      {
+        "icon": "fas fa-industry",
+        "title": "专业专注",
+        "description": "19 年以上专注曲轴制造，深耕发动机配件与汽车应用领域。"
+      },
+      {
+        "icon": "fas fa-certificate",
+        "title": "品质保证",
+        "description": "从原材料检验到成品测试全程严格管控，每根曲轴均符合 OEM 规范。"
+      },
+      {
+        "icon": "fas fa-shipping-fast",
+        "title": "快速交付",
+        "description": "常用型号现货充足，样品 3-5 天内发出，批量订单按期交付。"
+      },
+      {
+        "icon": "fas fa-tags",
+        "title": "价格优势",
+        "description": "工厂直供、没有中间环节，批发商与经销商可享批量优惠。"
+      },
+      {
+        "icon": "fas fa-cogs",
+        "title": "技术支持",
+        "description": "专业工程团队提供技术咨询与定制方案开发。"
+      },
+      {
+        "icon": "fas fa-headset",
+        "title": "客户服务",
+        "description": "专属销售团队 24 小时内响应，售后支持保障您的满意。"
+      }
+    ]
+  },
+  "about": {
+    "title": "关于德马赫动力科技",
+    "paragraphs": "德马赫（河南）动力科技有限公司成立于 2007 年，位于中国郑州，是一家专注汽车发动机曲轴制造的领先企业。\n\n凭借 19 年以上的经验，我们为丰田、宝马、日产、福特、大众、马自达、五十铃、三菱等全球品牌供应高品质曲轴，产品远销 50 多个国家并广受信赖。",
+    "bullets": "OEM 质量标准\n先进 CNC 设备\n严格质量检测\n全球发运",
+    "image": "images/crankshaft-2.jpg",
+    "badge_number": "19+",
+    "badge_label": "年卓越制造",
+    "button_text": "了解更多",
+    "button_link": "about.html"
+  },
+  "cta": {
+    "title": "需要找到匹配的曲轴？",
+    "subtitle": "立即获取免费报价，体验德马赫的不同",
+    "button_text": "免费获取报价",
+    "button_link": "contact.html"
+  }
+}

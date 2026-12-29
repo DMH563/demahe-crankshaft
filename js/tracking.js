@@ -11,7 +11,7 @@
         const payload = JSON.stringify({
             type: type,
             slug: product.slug,
-            name: product.name || '',
+            name: product.name_en || product.name || '',
             brand: product.brand || ''
         });
 

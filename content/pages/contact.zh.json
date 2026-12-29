@@ -1,0 +1,77 @@
+{
+  "seo": {
+    "title": "联系我们 - 德马赫曲轴制造商 | 获取报价",
+    "description": "曲轴询价与报价请联系德马赫：邮箱 demahe.henan@gmail.com，WhatsApp +86 189 3785 1777，我们将在 24 小时内回复。",
+    "keywords": "曲轴报价, 曲轴供应商联系方式, 中国曲轴制造商"
+  },
+  "banner": {
+    "title": "联系我们",
+    "subtitle": "与我们的专家沟通询价与报价"
+  },
+  "info": {
+    "title": "联系方式",
+    "items": [
+      {
+        "icon": "fas fa-map-marker-alt",
+        "label": "地址",
+        "text": "中国河南省郑州市金水区花园路国基路居易国际广场 4 号楼南单元 718 室",
+        "link_text": "",
+        "link_url": ""
+      },
+      {
+        "icon": "fas fa-envelope",
+        "label": "邮箱",
+        "text": "demahe.henan@gmail.com",
+        "link_text": "",
+        "link_url": "mailto:demahe.henan@gmail.com"
+      },
+      {
+        "icon": "fas fa-phone",
+        "label": "电话",
+        "text": "+86 189 3785 1777",
+        "link_text": "",
+        "link_url": "tel:+8618937851777"
+      },
+      {
+        "icon": "fab fa-whatsapp",
+        "label": "WhatsApp",
+        "text": "+86 189 3785 1777",
+        "link_text": "WhatsApp 在线沟通",
+        "link_url": "https://wa.me/8618937851777"
+      },
+      {
+        "icon": "fas fa-clock",
+        "label": "工作时间",
+        "text": "周一至周五：9:00 - 18:00（GMT+8）\n周六：9:00 - 12:00（GMT+8）\n我们会在 24 小时内回复邮件",
+        "link_text": "",
+        "link_url": ""
+      }
+    ]
+  },
+  "form": {
+    "title": "获取报价",
+    "subtitle": "填写下方表单，我们将在 24 小时内与您联系。",
+    "success_title": "感谢您的询价！",
+    "success_text": "我们已收到您的信息，将在 24 小时内回复。"
+  },
+  "process": {
+    "title": "合作流程",
+    "items": [
+      {
+        "icon": "fas fa-envelope",
+        "title": "1. 提交询价",
+        "description": "填写表单说明您的需求"
+      },
+      {
+        "icon": "fas fa-reply",
+        "title": "2. 获取报价",
+        "description": "24 小时内收到我们的报价"
+      },
+      {
+        "icon": "fas fa-handshake",
+        "title": "3. 开始合作",
+        "description": "确认订单，开启合作"
+      }
+    ]
+  }
+}

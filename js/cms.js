@@ -8,6 +8,10 @@
     const page = document.body.dataset.page;
     if (!page) return;
 
+    const LANG = window.DEMAHE_LANG || 'en';
+    const asset = window.asset || ((p) => p);
+    const contentUrl = '/content/pages/' + page + (LANG === 'en' ? '' : '.' + LANG) + '.json';
+
     const q = (sel, root) => (root || document).querySelector(sel);
     const qa = (sel, root) => Array.from((root || document).querySelectorAll(sel));
     const setHTML = (el, val) => { if (el && val != null) el.innerHTML = val; };
@@ -84,7 +88,7 @@
         setButton(heroBtns[1], hero.secondary_text, hero.secondary_link);
 
         const heroImg = q('.hero-image img');
-        if (heroImg && hero.image) heroImg.setAttribute('src', hero.image);
+        if (heroImg && hero.image) heroImg.setAttribute('src', asset(hero.image));
 
         renderStats(q('.stats-grid'), d.stats);
 
@@ -133,7 +137,7 @@
             }
         }
         const aboutImg = q('.about-home-image img');
-        if (aboutImg && about.image) aboutImg.setAttribute('src', about.image);
+        if (aboutImg && about.image) aboutImg.setAttribute('src', asset(about.image));
         setText(q('.img-badge strong'), about.badge_number);
         setText(q('.img-badge span'), about.badge_label);
         setButton(q('.about-home-text .btn'), about.button_text, about.button_link);
@@ -160,7 +164,7 @@
                 });
             }
             const img = q('img', overviewEl);
-            if (img && overview.image) img.setAttribute('src', overview.image);
+            if (img && overview.image) img.setAttribute('src', asset(overview.image));
         }
 
         renderAboutStats(q('#cms-stats .about-stats-grid'), d.stats);
@@ -186,7 +190,7 @@
                 if (list) list.innerHTML = lines(core.bullets).map(t => '<li>' + t + '</li>').join('');
             }
             const img = q('.about-grid-2 img', coreEl);
-            if (img && core.image) img.setAttribute('src', core.image);
+            if (img && core.image) img.setAttribute('src', asset(core.image));
         }
 
         const factory = d.factory || {};
@@ -310,7 +314,7 @@
         }
     }
 
-    fetch('content/pages/' + page + '.json', { cache: 'no-cache' })
+    fetch(contentUrl, { cache: 'no-cache' })
         .then(r => { if (!r.ok) throw new Error('CMS content not found'); return r.json(); })
         .then(apply)
         .catch(err => console.warn('CMS content not applied, keeping static markup:', err.message));

@@ -9,12 +9,20 @@
     let cachedItems = [];
 
     const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+    const t = window.t || ((k) => k);
 
     const levelLabel = (level) => ({
-        super: 'Top Seller',
-        hot: 'Hot',
-        potential: 'Trending'
+        super: t('hot.topSeller'),
+        hot: t('hot.hot'),
+        potential: t('hot.trending')
     }[level] || '');
+
+    // 榜单里显示当前语言的商品名（按 slug 映射），取不到时回退英文
+    const nameFor = (it) => {
+        const list = window.allProducts || [];
+        const p = list.find(x => x.slug === it.slug);
+        return (p && p.name) || it.name || it.slug;
+    };
 
     function render(board, items) {
         const grid = document.getElementById('cms-hot-grid');
@@ -30,7 +38,7 @@
                 '<div class="hot-rank' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</div>' +
                 '<div class="hot-body">' +
                     '<span class="product-brand">' + (it.brand || '') + '</span>' +
-                    '<h3 class="hot-name">' + (it.name || it.slug) + '</h3>' +
+                    '<h3 class="hot-name">' + nameFor(it) + '</h3>' +
                     '<div class="hot-metrics">' +
                         '<span><i class="fas fa-eye"></i> ' + fmt(it.views) + '</span>' +
                         '<span><i class="fas fa-envelope"></i> ' + fmt(it.quotes) + '</span>' +

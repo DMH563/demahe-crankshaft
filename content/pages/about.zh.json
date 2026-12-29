@@ -1,0 +1,154 @@
+{
+  "seo": {
+    "title": "关于我们 - 德马赫曲轴制造商 | 19 年行业经验",
+    "description": "了解德马赫（河南）动力科技有限公司——自 2007 年起专注曲轴制造的中国领先厂商，涵盖工厂产能、工程技术实力与品质保证。",
+    "keywords": "曲轴制造商, 中国曲轴工厂, OEM 曲轴供应商"
+  },
+  "banner": {
+    "title": "关于我们",
+    "subtitle": "19 年专注曲轴制造"
+  },
+  "overview": {
+    "title": "公司概况",
+    "paragraphs": "德马赫（河南）动力科技有限公司于 2007 年在中国郑州成立。经过 19 年以上的专注耕耘，我们已成为汽车发动机曲轴的领先制造商与供应商。\n\n公司专注于乘用车、商用车及工业应用领域高品质曲轴的研发、生产与销售，以达到或超过 OEM 规范的产品服务全球客户。\n\n目前我们提供 50 余款曲轴型号，覆盖丰田、宝马、日产、福特、大众、马自达、五十铃、三菱、奔驰等主流汽车品牌。",
+    "image": "images/crankshaft-3.jpg"
+  },
+  "stats": [
+    {
+      "number": "19",
+      "suffix": "+",
+      "label": "行业经验"
+    },
+    {
+      "number": "50",
+      "suffix": "+",
+      "label": "产品型号"
+    },
+    {
+      "number": "15",
+      "suffix": "+",
+      "label": "覆盖品牌"
+    },
+    {
+      "number": "50",
+      "suffix": "+",
+      "label": "服务国家"
+    }
+  ],
+  "core": {
+    "title": "核心业务",
+    "subtitle": "专注多种应用场景的曲轴制造",
+    "heading": "曲轴制造",
+    "paragraphs": "曲轴是内燃机的关键部件，负责将活塞的往复运动转化为旋转运动，是发动机中承受负荷最大的重要零件之一。\n\n德马赫生产的曲轴适用于：",
+    "bullets": "汽油发动机 — 乘用车与轻型商用车\n柴油发动机 — 商用车、卡车与工业应用\n直列结构 — 三缸、四缸与六缸发动机\nV 型结构 — V6 与 V8 发动机\n铸铁曲轴 — 标准替换与经济型应用\n锻钢曲轴 — 重载与高性能柴油发动机",
+    "image": "images/crankshaft-1.jpg"
+  },
+  "factory": {
+    "title": "工厂与产能",
+    "subtitle": "先进制造设备确保稳定的品质与高效的生产",
+    "items": [
+      {
+        "icon": "fas fa-microchip",
+        "title": "CNC 加工",
+        "description": "精密 CNC 车铣中心保证微米级尺寸精度。"
+      },
+      {
+        "icon": "fas fa-gem",
+        "title": "精密磨削",
+        "description": "高精度磨床确保理想的表面光洁度与轴颈圆度。"
+      },
+      {
+        "icon": "fas fa-balance-scale",
+        "title": "动平衡",
+        "description": "计算机动平衡校正，保证发动机在各转速下平稳运转。"
+      },
+      {
+        "icon": "fas fa-fire",
+        "title": "热处理",
+        "description": "感应淬火与氮化处理，带来优异的表面耐久性与耐磨性。"
+      },
+      {
+        "icon": "fas fa-spray-can",
+        "title": "表面处理",
+        "description": "氮化、抛丸与防锈涂层，延长使用寿命。"
+      },
+      {
+        "icon": "fas fa-clipboard-check",
+        "title": "自动化检测",
+        "description": "自动化检测工位逐项验证尺寸与规格。"
+      }
+    ]
+  },
+  "engineering": {
+    "title": "工程与技术实力",
+    "subtitle": "工程团队确保每件产品达到最高标准",
+    "items": [
+      {
+        "icon": "fas fa-drafting-compass",
+        "title": "CAD/CAM 设计",
+        "description": "采用先进 CAD/CAM 软件进行产品开发与 CNC 编程。"
+      },
+      {
+        "icon": "fas fa-flask",
+        "title": "材料科学",
+        "description": "精通铸铁与锻钢材料，并匹配最佳热处理工艺。"
+      },
+      {
+        "icon": "fas fa-crosshairs",
+        "title": "精密加工",
+        "description": "关键尺寸达到微米级精度，确保完美装配。"
+      },
+      {
+        "icon": "fas fa-cog",
+        "title": "工艺优化",
+        "description": "持续优化制造工艺，兼顾效率与品质。"
+      },
+      {
+        "icon": "fas fa-chart-line",
+        "title": "平衡技术",
+        "description": "先进动平衡技术，保障发动机平顺运转。"
+      },
+      {
+        "icon": "fas fa-arrow-up",
+        "title": "持续改进",
+        "description": "持续研发以提升产品性能与制造工艺。"
+      }
+    ]
+  },
+  "quality": {
+    "title": "品质保证",
+    "subtitle": "每根曲轴在出厂前都经过严格质量控制",
+    "items": [
+      {
+        "title": "原材料检验",
+        "description": "材料成分检测与金相组织分析"
+      },
+      {
+        "title": "过程尺寸检验",
+        "description": "加工过程中多阶段尺寸校验"
+      },
+      {
+        "title": "硬度检测",
+        "description": "热处理后表面硬度验证"
+      },
+      {
+        "title": "动平衡测试",
+        "description": "在严格公差范围内完成精密平衡"
+      },
+      {
+        "title": "表面质量检验",
+        "description": "外观检查与表面粗糙度测量"
+      },
+      {
+        "title": "终检与包装",
+        "description": "全面检验并做防锈包装"
+      }
+    ]
+  },
+  "cta": {
+    "title": "与值得信赖的曲轴制造商合作",
+    "subtitle": "今天就联系我们，沟通需求并获取有竞争力的报价",
+    "button_text": "联系我们",
+    "button_link": "contact.html"
+  }
+}

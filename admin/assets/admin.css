@@ -533,3 +533,19 @@ table.grid .num { font-variant-numeric: tabular-nums; }
   .toolbar { padding: 11px 12px; }
   .search { flex: 1 1 100%; }
 }
+
+/* ---------------- 页面语言切换条 ---------------- */
+.langbar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 10px 14px; margin-bottom: 14px;
+}
+.langbar .lb-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.langbar .lb-hint { font-size: 12px; color: var(--soft); margin-left: auto; }
+
+.notice {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: #fff8e6; border: 1px solid #f5dfa8; color: #7a5a12;
+  border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px;
+  font-size: 12.5px; line-height: 1.6;
+}

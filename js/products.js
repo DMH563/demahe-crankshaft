@@ -9,6 +9,7 @@ let currentBrand = 'all';
 let searchQuery = '';
 let displayedCount = 9;
 const ITEMS_PER_PAGE = 9;
+const t = window.t || ((k) => k);
 
 function slugifyProduct(p) {
     return String(`${p.brand || ''}-${p.model || p.name || ''}`)
@@ -33,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
 async function loadProducts() {
     try {
         // Try loading from CMS content files first
-        const indexResponse = await fetch('content/products/_index.json');
+        const indexResponse = await fetch('/content/products/_index.json');
         if (!indexResponse.ok) throw new Error('Index not found');
         
         const indexData = await indexResponse.json();
@@ -42,7 +43,7 @@ async function loadProducts() {
         // Fetch all product files in parallel
         const productPromises = slugs.map(async (slug, index) => {
             try {
-                const response = await fetch(`content/products/${slug}.json`);
+                const response = await fetch(`/content/products/${slug}.json`);
                 if (!response.ok) return null;
                 const product = await response.json();
                 product.id = index + 1;
@@ -67,7 +68,7 @@ async function loadProducts() {
         console.warn('CMS content load failed, falling back to data/products.json:', error);
         // Fallback to single JSON file
         try {
-            const response = await fetch('data/products.json');
+            const response = await fetch('/data/products.json');
             if (!response.ok) throw new Error('Fallback file not found');
             allProducts = (await response.json()).filter(p => p.published !== false);
             allProducts.forEach(p => { if (!p.slug) p.slug = slugifyProduct(p); });
@@ -78,8 +79,13 @@ async function loadProducts() {
         }
     }
     
+    if (window.localizeProduct) allProducts = allProducts.map(p => window.localizeProduct(p));
+    
     window.allProducts = allProducts;
     filteredProducts = [...allProducts];
+
+    // 产品加载完成后再渲染一次热门榜，保证榜单使用当前语言的产品名
+    if (window.initHotBoard) window.initHotBoard();
     
     // Initialize brand filters
     initBrandFilters();
@@ -111,7 +117,7 @@ function initBrandFilters() {
     
     if (!filterContainer) return;
     
-    let html = `<button class="brand-filter ${currentBrand === 'all' ? 'active' : ''}" data-brand="all">All Brands</button>`;
+    let html = `<button class="brand-filter ${currentBrand === 'all' ? 'active' : ''}" data-brand="all">${t('products.all')}</button>`;
     
     brands.forEach(brand => {
         html += `<button class="brand-filter ${currentBrand === brand ? 'active' : ''}" data-brand="${brand}">${brand}</button>`;
@@ -197,8 +203,8 @@ function renderProducts() {
         grid.innerHTML = `
             <div class="no-results" style="grid-column: 1/-1;">
                 <i class="fas fa-search"></i>
-                <h3>No products found</h3>
-                <p>Try adjusting your search or filter criteria</p>
+                <h3>${t('products.none')}</h3>
+                <p>${t('products.noneTip')}</p>
             </div>
         `;
         document.querySelector('.load-more')?.remove();
@@ -212,7 +218,7 @@ function renderProducts() {
             <div class="product-card" onclick="openProductModal(${product.id})">
                 <div class="product-image">
                     <img src="${product.image}" alt="${product.name}" loading="lazy">
-                    ${product.featured ? '<span class="product-badge">Featured</span>' : ''}
+                    ${product.featured ? `<span class="product-badge">${t('products.featured')}</span>` : ''}
                 </div>
                 <div class="product-info">
                     <span class="product-brand">${product.brand}</span>
@@ -222,11 +228,11 @@ function renderProducts() {
                     <div class="product-actions">
                         <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); trackAndQuote(${product.id})">
                             <i class="fas fa-envelope"></i>
-                            Get Quote
+                            ${t('products.quote')}
                         </button>
                         <button class="btn btn-outline btn-sm" onclick="openProductModal(${product.id}); event.stopPropagation();">
                             <i class="fas fa-eye"></i>
-                            Details
+                            ${t('products.details')}
                         </button>
                     </div>
                 </div>
@@ -251,7 +257,7 @@ function renderProducts() {
 function updateProductCount() {
     const countEl = document.querySelector('.products-count');
     if (countEl) {
-        countEl.textContent = `Showing ${Math.min(displayedCount, filteredProducts.length)} of ${filteredProducts.length} products`;
+        countEl.textContent = t('products.showing', { shown: Math.min(displayedCount, filteredProducts.length), total: filteredProducts.length });
     }
 }
 
@@ -285,27 +291,27 @@ function openProductModal(productId) {
                         
                         <div class="modal-specs">
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">Model:</span>
+                                <span class="modal-spec-label">${t('products.model')}</span>
                                 <span class="modal-spec-value">${product.model}</span>
                             </div>
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">OEM No.:</span>
+                                <span class="modal-spec-label">${t('products.oem')}</span>
                                 <span class="modal-spec-value">${product.oem}</span>
                             </div>
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">Engine:</span>
+                                <span class="modal-spec-label">${t('products.engine')}</span>
                                 <span class="modal-spec-value">${product.engine}</span>
                             </div>
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">Fits:</span>
+                                <span class="modal-spec-label">${t('products.fits')}</span>
                                 <span class="modal-spec-value">${product.fits}</span>
                             </div>
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">Material:</span>
+                                <span class="modal-spec-label">${t('products.material')}</span>
                                 <span class="modal-spec-value">${product.material}</span>
                             </div>
                             <div class="modal-spec-item">
-                                <span class="modal-spec-label">Process:</span>
+                                <span class="modal-spec-label">${t('products.process')}</span>
                                 <span class="modal-spec-value">${product.process}</span>
                             </div>
                         </div>
@@ -315,9 +321,9 @@ function openProductModal(productId) {
                         <div style="display: flex; gap: 10px; margin-top: 20px;">
                             <a href="contact.html?product=${encodeURIComponent(product.name)}&oem=${product.oem}" onclick="if(window.DemaheTrack) window.DemaheTrack.quote(allProducts.find(p => p.id === ${product.id}))" class="btn btn-primary" style="flex:1;">
                                 <i class="fas fa-envelope"></i>
-                                Get Quote
+                                ${t('products.quote')}
                             </a>
-                            <a href="https://wa.me/8618937851777?text=Hi%2C%20I%27m%20interested%20in%20${encodeURIComponent(product.name)}%20(${product.oem})" target="_blank" class="btn btn-outline" style="flex:1;">
+                            <a href="https://wa.me/8618937851777?text=${encodeURIComponent(t('wa.text', { name: product.name, oem: product.oem || '' }))}" target="_blank" class="btn btn-outline" style="flex:1;">
                                 <i class="fab fa-whatsapp"></i>
                                 WhatsApp
                             </a>
@@ -372,7 +378,7 @@ function renderFeaturedProducts(containerId, count = 6) {
             <div class="product-card" onclick="window.location.href='products.html?brand=${encodeURIComponent(product.brand)}'">
                 <div class="product-image">
                     <img src="${product.image}" alt="${product.name}" loading="lazy">
-                    <span class="product-badge">Featured</span>
+                    <span class="product-badge">${t('products.featured')}</span>
                 </div>
                 <div class="product-info">
                     <span class="product-brand">${product.brand}</span>
@@ -382,7 +388,7 @@ function renderFeaturedProducts(containerId, count = 6) {
                     <div class="product-actions">
                         <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); trackAndQuote(${product.id})">
                             <i class="fas fa-envelope"></i>
-                            Get Quote
+                            ${t('products.quote')}
                         </button>
                     </div>
                 </div>

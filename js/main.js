@@ -163,6 +163,10 @@ function initContactForm() {
 }
 
 // Load header and footer dynamically (for multi-page)
+const LANG = window.DEMAHE_LANG || 'en';
+const SW = window.DEMAHE_SWITCH || { en: 'index.html', zh: 'zh/index.html', ar: 'ar/index.html' };
+const t = window.t || ((k) => k);
+
 async function loadComponents() {
     // Load header
     const header = document.getElementById('site-header');
@@ -178,19 +182,19 @@ async function loadComponents() {
                         </a>
                         
                         <div class="nav-menu">
-                            <a href="index.html" class="${currentPage === 'home' ? 'active' : ''}">Home</a>
-                            <a href="products.html" class="${currentPage === 'products' ? 'active' : ''}">Products</a>
-                            <a href="about.html" class="${currentPage === 'about' ? 'active' : ''}">About Us</a>
-                            <a href="contact.html" class="${currentPage === 'contact' ? 'active' : ''}">Contact</a>
+                            <a href="index.html" class="${currentPage === 'home' ? 'active' : ''}">${t('nav.home')}</a>
+                            <a href="products.html" class="${currentPage === 'products' ? 'active' : ''}">${t('nav.products')}</a>
+                            <a href="about.html" class="${currentPage === 'about' ? 'active' : ''}">${t('nav.about')}</a>
+                            <a href="contact.html" class="${currentPage === 'contact' ? 'active' : ''}">${t('nav.contact')}</a>
                         </div>
                         
                         <div class="nav-right">
                             <div class="lang-switch">
-                                <a href="#" class="active" title="English">EN</a>
-                                <a href="#" title="中文 - Coming Soon" style="opacity:0.5;cursor:not-allowed;">中文</a>
-                                <a href="#" title="العربية - Coming Soon" style="opacity:0.5;cursor:not-allowed;">العربية</a>
+                                <a href="${SW.en}" class="${LANG === 'en' ? 'active' : ''}" title="English" hreflang="en">EN</a>
+                                <a href="${SW.zh}" class="${LANG === 'zh' ? 'active' : ''}" title="中文" hreflang="zh">中文</a>
+                                <a href="${SW.ar}" class="${LANG === 'ar' ? 'active' : ''}" title="العربية" hreflang="ar">العربية</a>
                             </div>
-                            <a href="contact.html" class="btn btn-primary">Get Quote</a>
+                            <a href="contact.html" class="btn btn-primary">${t('nav.quote')}</a>
                             <button class="mobile-menu-btn">
                                 <i class="fas fa-bars"></i>
                             </button>
@@ -198,11 +202,11 @@ async function loadComponents() {
                     </nav>
                     
                     <div class="mobile-menu">
-                        <a href="index.html" class="${currentPage === 'home' ? 'active' : ''}">Home</a>
-                        <a href="products.html" class="${currentPage === 'products' ? 'active' : ''}">Products</a>
-                        <a href="about.html" class="${currentPage === 'about' ? 'active' : ''}">About Us</a>
-                        <a href="contact.html" class="${currentPage === 'contact' ? 'active' : ''}">Contact</a>
-                        <a href="contact.html">Get Quote</a>
+                        <a href="index.html" class="${currentPage === 'home' ? 'active' : ''}">${t('nav.home')}</a>
+                        <a href="products.html" class="${currentPage === 'products' ? 'active' : ''}">${t('nav.products')}</a>
+                        <a href="about.html" class="${currentPage === 'about' ? 'active' : ''}">${t('nav.about')}</a>
+                        <a href="contact.html" class="${currentPage === 'contact' ? 'active' : ''}">${t('nav.contact')}</a>
+                        <a href="contact.html">${t('nav.quote')}</a>
                     </div>
                 </div>
             </header>
@@ -218,19 +222,19 @@ async function loadComponents() {
                     <div class="footer-grid">
                         <div class="footer-col">
                             <h3>Demahe Power</h3>
-                            <p>Premium quality crankshaft manufacturer with 19+ years of experience. Serving global automotive brands with reliable engine parts.</p>
+                            <p>${t('footer.about')}</p>
                         </div>
                         <div class="footer-col">
-                            <h3>Quick Links</h3>
+                            <h3>${t('footer.quick')}</h3>
                             <ul>
-                                <li><a href="index.html">Home</a></li>
-                                <li><a href="products.html">Products</a></li>
-                                <li><a href="about.html">About Us</a></li>
-                                <li><a href="contact.html">Contact</a></li>
+                                <li><a href="index.html">${t('nav.home')}</a></li>
+                                <li><a href="products.html">${t('nav.products')}</a></li>
+                                <li><a href="about.html">${t('nav.about')}</a></li>
+                                <li><a href="contact.html">${t('nav.contact')}</a></li>
                             </ul>
                         </div>
                         <div class="footer-col">
-                            <h3>Brands</h3>
+                            <h3>${t('footer.brands')}</h3>
                             <ul>
                                 <li><a href="products.html?brand=Toyota">Toyota</a></li>
                                 <li><a href="products.html?brand=BMW">BMW</a></li>
@@ -240,10 +244,10 @@ async function loadComponents() {
                             </ul>
                         </div>
                         <div class="footer-col">
-                            <h3>Contact Us</h3>
+                            <h3>${t('footer.contact')}</h3>
                             <div class="footer-contact-item">
                                 <i class="fas fa-map-marker-alt"></i>
-                                <p>Room 718, South Unit, Building 4, Juyi International Plaza, Zhengzhou, Henan, China</p>
+                                <p>${t('footer.address')}</p>
                             </div>
                             <div class="footer-contact-item">
                                 <i class="fas fa-envelope"></i>
@@ -260,7 +264,7 @@ async function loadComponents() {
                         </div>
                     </div>
                     <div class="footer-bottom">
-                        <p>&copy; ${new Date().getFullYear()} Demahe (Henan) Power Technology Co., Ltd. All rights reserved.</p>
+                        <p>&copy; ${new Date().getFullYear()} Demahe (Henan) Power Technology Co., Ltd. ${t('footer.rights')}</p>
                     </div>
                 </div>
             </footer>

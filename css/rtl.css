@@ -1,0 +1,71 @@
+/* ============================================
+   Demahe - 阿拉伯语 RTL 样式覆盖
+   仅在 /ar/ 页面（<html dir="rtl">）生效
+   ============================================ */
+
+html[dir="rtl"] body {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Tahoma', 'Segoe UI', 'Noto Naskh Arabic', 'Arial', sans-serif;
+}
+
+html[dir="rtl"] .nav,
+html[dir="rtl"] .nav-menu,
+html[dir="rtl"] .nav-right,
+html[dir="rtl"] .footer-grid,
+html[dir="rtl"] .hero-content,
+html[dir="rtl"] .hero-buttons,
+html[dir="rtl"] .stats-grid,
+html[dir="rtl"] .features-grid,
+html[dir="rtl"] .about-home-content,
+html[dir="rtl"] .about-grid-2,
+html[dir="rtl"] .factory-grid,
+html[dir="rtl"] .quality-process,
+html[dir="rtl"] .contact-content,
+html[dir="rtl"] .contact-info,
+html[dir="rtl"] .process-steps,
+html[dir="rtl"] .product-actions,
+html[dir="rtl"] .modal-specs,
+html[dir="rtl"] .mobile-menu {
+    direction: rtl;
+}
+
+html[dir="rtl"] .btn i,
+html[dir="rtl"] .feature-icon,
+html[dir="rtl"] .factory-icon {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+html[dir="rtl"] .btn i:only-child {
+    margin-left: 0;
+}
+
+html[dir="rtl"] .footer-contact-item,
+html[dir="rtl"] .contact-info-item,
+html[dir="rtl"] .about-feature-item,
+html[dir="rtl"] .quality-step {
+    text-align: right;
+}
+
+/* 型号、OEM 号、邮箱、电话保持从左到右阅读 */
+html[dir="rtl"] .product-oem,
+html[dir="rtl"] .product-engine,
+html[dir="rtl"] .modal-spec-value,
+html[dir="rtl"] .contact-info-text a {
+    direction: ltr;
+    unicode-bidi: embed;
+    display: inline-block;
+}
+
+/* 语言切换与 logo 保持原有顺序 */
+html[dir="rtl"] .lang-switch,
+html[dir="rtl"] .logo {
+    direction: ltr;
+}
+
+html[dir="rtl"] .product-card,
+html[dir="rtl"] .feature-card,
+html[dir="rtl"] .factory-card {
+    text-align: right;
+}

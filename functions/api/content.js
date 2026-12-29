@@ -10,6 +10,7 @@ const json = (body, status = 200) =>
 
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,90}$/;
 const PAGE_SLUGS = ['home', 'about', 'contact', 'products'];
+const LANGS = ['en', 'zh', 'ar'];
 const IMAGE_EXT = /\.(jpe?g|png|webp|gif|svg|avif)$/i;
 const MAX_JSON_BYTES = 300 * 1024;
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -61,10 +62,14 @@ function encodeBase64(text) {
   return btoa(binary);
 }
 
-function resolvePath(type, slug) {
+function resolvePath(type, slug, lang) {
+  const l = LANGS.includes(lang) ? lang : 'en';
   if (type === 'product') return SLUG_PATTERN.test(slug) ? `content/products/${slug}.json` : null;
   if (type === 'brand') return SLUG_PATTERN.test(slug) ? `content/brands/${slug}.json` : null;
-  if (type === 'page') return PAGE_SLUGS.includes(slug) ? `content/pages/${slug}.json` : null;
+  if (type === 'page') {
+    if (!PAGE_SLUGS.includes(slug)) return null;
+    return `content/pages/${slug}${l === 'en' ? '' : '.' + l}.json`;
+  }
   if (type === 'settings') return 'content/settings/global.json';
   return null;
 }
@@ -203,14 +208,16 @@ export async function onRequestPost({ request }) {
   if (action === 'save') {
     const type = String(body.type || '');
     const slug = String(body.slug || '');
-    const path = resolvePath(type, slug);
+    const lang = String(body.lang || 'en');
+    const path = resolvePath(type, slug, lang);
     if (!path) return json({ error: 'Invalid target' }, 400);
     if (!body.data || typeof body.data !== 'object' || Array.isArray(body.data)) {
       return json({ error: 'Invalid data' }, 400);
     }
 
     const label = body.label ? String(body.label).slice(0, 60) : slug;
-    const res = await saveJson(auth.token, path, body.data, `admin: 更新${typeLabel(type)} ${label}`);
+    const langLabel = type === 'page' && lang !== 'en' ? ` (${lang})` : '';
+    const res = await saveJson(auth.token, path, body.data, `admin: 更新${typeLabel(type)} ${label}${langLabel}`);
     if (!res.ok) return json({ error: res.error }, res.status >= 400 && res.status < 600 ? res.status : 502);
     return json({ ok: true, path: res.path });
   }
@@ -218,7 +225,8 @@ export async function onRequestPost({ request }) {
   if (action === 'delete') {
     const type = String(body.type || '');
     const slug = String(body.slug || '');
-    const path = resolvePath(type, slug);
+    const lang = String(body.lang || 'en');
+    const path = resolvePath(type, slug, lang);
     if (!path) return json({ error: 'Invalid target' }, 400);
 
     const sha = await fileSha(auth.token, path);
