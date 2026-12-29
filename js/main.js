@@ -167,7 +167,26 @@ const LANG = window.DEMAHE_LANG || 'en';
 const SW = window.DEMAHE_SWITCH || { en: 'index.html', zh: 'zh/index.html', ar: 'ar/index.html' };
 const t = window.t || ((k) => k);
 
+async function loadSiteSettings() {
+    try {
+        const r = await fetch('/content/settings/global.json', { cache: 'no-cache' });
+        return r.ok ? await r.json() : {};
+    } catch (e) {
+        return {};
+    }
+}
+
 async function loadComponents() {
+    const settings = await loadSiteSettings();
+    const contact = settings.contact || {};
+    const email = contact.email || 'demahe.henan@gmail.com';
+    const phone = contact.phone || '+86 189 3785 1777';
+    const whatsapp = contact.whatsapp || phone;
+    const logoUrl = settings.logo ? (window.asset ? window.asset(settings.logo) : settings.logo) : '';
+    const logoHTML = logoUrl
+        ? '<div class="logo-icon has-img"><img src="' + logoUrl + '" alt="Demahe" onerror="this.parentElement.className=\'logo-icon\';this.parentElement.textContent=\'⚙️\'"></div>'
+        : '<div class="logo-icon">⚙️</div>';
+
     // Load header
     const header = document.getElementById('site-header');
     if (header && !header.querySelector('.nav')) {
@@ -177,7 +196,7 @@ async function loadComponents() {
                 <div class="container">
                     <nav class="nav">
                         <a href="index.html" class="logo">
-                            <div class="logo-icon">⚙️</div>
+                            ${logoHTML}
                             <span>Demahe</span>
                         </a>
                         
@@ -251,15 +270,15 @@ async function loadComponents() {
                             </div>
                             <div class="footer-contact-item">
                                 <i class="fas fa-envelope"></i>
-                                <p>demahe.henan@gmail.com</p>
+                                <p>${email}</p>
                             </div>
                             <div class="footer-contact-item">
                                 <i class="fab fa-whatsapp"></i>
-                                <p>+86 189 3785 1777</p>
+                                <p>${whatsapp}</p>
                             </div>
                             <div class="footer-contact-item">
                                 <i class="fas fa-phone"></i>
-                                <p>+86 189 3785 1777</p>
+                                <p>${phone}</p>
                             </div>
                         </div>
                     </div>
