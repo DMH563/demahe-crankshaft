@@ -1,0 +1,119 @@
+{
+    "seo_description":  "Learn about Demahe - 19+ years of crankshaft manufacturing expertise. Factory capabilities, engineering excellence, and quality assurance systems.",
+    "stats":  [
+                  {
+                      "number":  "19+",
+                      "label":  "Years of Experience"
+                  },
+                  {
+                      "number":  "50+",
+                      "label":  "Crankshaft Models"
+                  },
+                  {
+                      "number":  "15+",
+                      "label":  "Brands Supported"
+                  },
+                  {
+                      "number":  "50+",
+                      "label":  "Countries Served"
+                  }
+              ],
+    "core_content":  "Our core business is the manufacturing and distribution of engine crankshafts for a wide range of applications. We offer both cast iron and forged steel crankshafts for gasoline and diesel engines, covering inline-4, inline-6, and V-type configurations.\n\nWhether you need a single replacement crankshaft or bulk orders for your business, we have the capabilities and inventory to meet your requirements. Our product range includes crankshafts for passenger cars, pickup trucks, commercial vehicles, and industrial machinery.",
+    "subtitle":  "19+ Years of Excellence in Crankshaft Manufacturing",
+    "quality_steps":  [
+                          {
+                              "step":  1,
+                              "description":  "Chemical composition and material properties verified before production",
+                              "title":  "Raw Material Inspection"
+                          },
+                          {
+                              "step":  2,
+                              "description":  "Precision forging or casting with controlled microstructure",
+                              "title":  "Forging/Casting"
+                          },
+                          {
+                              "step":  3,
+                              "description":  "Initial machining with allowance for finish operations",
+                              "title":  "Rough Machining"
+                          },
+                          {
+                              "step":  4,
+                              "description":  "Quenching, tempering, or nitriding for desired hardness",
+                              "title":  "Heat Treatment"
+                          },
+                          {
+                              "step":  5,
+                              "description":  "CNC grinding and milling to exact specifications",
+                              "title":  "Finish Machining"
+                          },
+                          {
+                              "step":  6,
+                              "description":  "High-precision balancing for smooth operation",
+                              "title":  "Dynamic Balancing"
+                          },
+                          {
+                              "step":  7,
+                              "description":  "Nitriding, induction hardening, or shot peening",
+                              "title":  "Surface Treatment"
+                          },
+                          {
+                              "step":  8,
+                              "description":  "100% dimensional and quality verification",
+                              "title":  "Final Inspection"
+                          },
+                          {
+                              "step":  9,
+                              "description":  "Professional packaging to ensure safe delivery",
+                              "title":  "Packaging \u0026 Shipping"
+                          }
+                      ],
+    "overview_content":  "Demahe (Henan) Power Technology Co., Ltd. was founded in 2007 in Zhengzhou, China. With 19+ years of experience in the automotive parts industry, we have established ourselves as a trusted manufacturer and supplier of high-quality engine crankshafts.\n\nOur company specializes in crankshafts for over 15 global vehicle brands including Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi, Hyundai, Kia, Mercedes-Benz, Land Rover, Audi, GM, Buick, and Chevrolet. We serve customers in more than 50 countries across Asia, Europe, North America, South America, Africa, and Oceania.\n\nAt Demahe, we are committed to providing products of the highest quality at competitive prices. Our state-of-the-art manufacturing facilities, combined with our experienced engineering team, enable us to meet the diverse needs of our global clientele.",
+    "engineering":  [
+                        {
+                            "icon":  "fa-drafting-compass",
+                            "description":  "Professional product development using advanced CAD/CAM software",
+                            "title":  "CAD/CAM Design"
+                        },
+                        {
+                            "icon":  "fa-atom",
+                            "description":  "Expertise in cast iron, forged steel, and specialty materials",
+                            "title":  "Material Science"
+                        },
+                        {
+                            "icon":  "fa-ruler-combined",
+                            "description":  "Tolerance control up to 0.001mm for critical dimensions",
+                            "title":  "Precision Machining"
+                        },
+                        {
+                            "icon":  "fa-fire",
+                            "description":  "Optimized processes for maximum strength and wear resistance",
+                            "title":  "Heat Treatment"
+                        }
+                    ],
+    "seo_title":  "About Us - Demahe (Henan) Power Technology Co., Ltd.",
+    "factory":  [
+                    {
+                        "icon":  "fa-industry",
+                        "description":  "Equipped with CNC machining centers, precision grinding machines, and automated production lines",
+                        "title":  "Modern Factory"
+                    },
+                    {
+                        "icon":  "fa-thermometer-half",
+                        "description":  "Advanced heat treatment furnaces for optimal material properties and durability",
+                        "title":  "Heat Treatment"
+                    },
+                    {
+                        "icon":  "fa-balance-scale",
+                        "description":  "Precision dynamic balancing equipment ensuring smooth engine operation",
+                        "title":  "Dynamic Balancing"
+                    },
+                    {
+                        "icon":  "fa-microscope",
+                        "description":  "Full inspection equipment including hardness testers, CMM, and surface analyzers",
+                        "title":  "Quality Lab"
+                    }
+                ],
+    "core_title":  "Core Business",
+    "title":  "About Demahe",
+    "overview_title":  "Company Overview"
+}
