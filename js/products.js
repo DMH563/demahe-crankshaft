@@ -1,5 +1,6 @@
 // ============================================
 // Demahe Crankshaft - Products Page JavaScript
+// Loads products from CMS content files (content/products/*.json)
 // ============================================
 
 let allProducts = [];
@@ -21,43 +22,71 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Load products from JSON
+// Load products from CMS content files
 async function loadProducts() {
     try {
-        const response = await fetch('data/products.json');
-        allProducts = await response.json();
-        filteredProducts = [...allProducts];
+        // Try loading from CMS content files first
+        const indexResponse = await fetch('content/products/_index.json');
+        if (!indexResponse.ok) throw new Error('Index not found');
         
-        // Initialize brand filters
-        initBrandFilters();
+        const indexData = await indexResponse.json();
+        const slugs = indexData.products || [];
         
-        // Apply initial filter if brand is set
-        if (currentBrand !== 'all') {
-            filterByBrand(currentBrand);
-        } else {
-            renderProducts();
+        // Fetch all product files in parallel
+        const productPromises = slugs.map(async (slug, index) => {
+            try {
+                const response = await fetch(`content/products/${slug}.json`);
+                if (!response.ok) return null;
+                const product = await response.json();
+                product.id = index + 1;
+                product.slug = slug;
+                return product;
+            } catch (e) {
+                console.warn(`Failed to load product: ${slug}`, e);
+                return null;
+            }
+        });
+        
+        const products = await Promise.all(productPromises);
+        allProducts = products.filter(p => p !== null);
+        
+        if (allProducts.length === 0) {
+            throw new Error('No products loaded from CMS');
         }
         
-        // Initialize search
-        initSearch();
+        console.log(`Loaded ${allProducts.length} products from CMS`);
         
-        // Update count
-        updateProductCount();
     } catch (error) {
-        console.error('Error loading products:', error);
-        // Fallback: try relative path
+        console.warn('CMS content load failed, falling back to data/products.json:', error);
+        // Fallback to single JSON file
         try {
-            const response = await fetch('../data/products.json');
+            const response = await fetch('data/products.json');
+            if (!response.ok) throw new Error('Fallback file not found');
             allProducts = await response.json();
-            filteredProducts = [...allProducts];
-            initBrandFilters();
-            renderProducts();
-            initSearch();
-            updateProductCount();
+            console.log(`Loaded ${allProducts.length} products from fallback JSON`);
         } catch (e) {
-            console.error('Fallback also failed:', e);
+            console.error('All product loading methods failed:', e);
+            return;
         }
     }
+    
+    filteredProducts = [...allProducts];
+    
+    // Initialize brand filters
+    initBrandFilters();
+    
+    // Apply initial filter if brand is set
+    if (currentBrand !== 'all') {
+        filterByBrand(currentBrand);
+    } else {
+        renderProducts();
+    }
+    
+    // Initialize search
+    initSearch();
+    
+    // Update count
+    updateProductCount();
 }
 
 // Get unique brands
@@ -270,7 +299,7 @@ function openProductModal(productId) {
                             </div>
                         </div>
                         
-                        <p class="modal-description">${product.description}</p>
+                        <p class="modal-description">${product.description || product.excerpt || ''}</p>
                         
                         <div style="display: flex; gap: 10px; margin-top: 20px;">
                             <a href="contact.html?product=${encodeURIComponent(product.name)}&oem=${product.oem}" class="btn btn-primary" style="flex:1;">
@@ -352,3 +381,4 @@ window.closeModal = closeModal;
 window.loadMore = loadMore;
 window.filterByBrand = filterByBrand;
 window.renderFeaturedProducts = renderFeaturedProducts;
+window.loadProducts = loadProducts;
