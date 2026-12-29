@@ -1,4 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Demahe - Premium Crankshaft Manufacturer</title><link rel="stylesheet" href="css/style.css"></head>
-<body><header class="header"><div class="container nav"><a href="index.html" class="logo">DEMAHE</a><nav><a href="index.html" class="active">Home</a><a href="products.html">Products</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header><section class="hero"><div class="container"><h1>Premium Crankshaft Manufacturer</h1><p>19+ years of expertise in engine crankshafts for 15+ global brands</p><a href="products.html" class="btn btn-primary">View Products</a></div></section><footer class="footer"><div class="container"><p>&copy; 2026 Demahe (Henan) Power Technology Co., Ltd.</p></div></footer></body></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demahe - Premium Crankshaft Manufacturer | Toyota, BMW, Nissan, Ford, VW</title>
+    <meta name="description" content="Demahe (Henan) Power Technology Co., Ltd. - 19+ years of experience in manufacturing high quality crankshafts for Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi and more.">
+    <meta name="keywords" content="crankshaft, engine parts, auto parts, Toyota crankshaft, BMW crankshaft, Nissan crankshaft, Ford crankshaft, diesel crankshaft, forged crankshaft">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Netlify Identity Widget (for invite/password links) -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <script>
+        if (window.netlifyIdentity) {
+            window.netlifyIdentity.on("init", function(user) {
+                if (!user) {
+                    window.netlifyIdentity.on("login", function() {
+                        document.location.href = "/admin/";
+                    });
+                }
+            });
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+    <!-- Header (loaded by JS) -->
+    <div id="site-header"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Premium Quality <span>Crankshafts</span> for Global Automotive Brands</h1>
+                    <p>19+ years of manufacturing expertise. 50+ models covering Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi and more. OEM quality at competitive prices.</p>
+                    <div class="hero-buttons">
+                        <a href="products.html" class="btn btn-primary">
+                            <i class="fas fa-th-list"></i>
+                            View Products
+                        </a>
+                        <a href="contact.html" class="btn btn-outline">
+                            <i class="fas fa-comments"></i>
+                            Request Quote
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/crankshaft-1.jpg" alt="Premium Quality Crankshaft">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="19" data-suffix="+">19+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="50" data-suffix="+">50+</div>
+                    <div class="stat-label">Product Models</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="15" data-suffix="+">15+</div>
+                    <div class="stat-label">Brands Served</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="100" data-suffix="%">100%</div>
+                    <div class="stat-label">Quality Guaranteed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Crankshafts</h2>
+                <p>Our most popular crankshaft models trusted by customers worldwide</p>
+            </div>
+            <div class="products-grid" id="featured-products">
+                <!-- Loaded by JS -->
+            </div>
+            <div class="products-more">
+                <a href="products.html" class="btn btn-secondary">
+                    View All Products
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Demahe</h2>
+                <p>We are committed to providing the highest quality crankshafts and excellent service</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>Professional Expertise</h3>
+                    <p>19+ years focused exclusively on crankshaft manufacturing. Deep expertise in engine parts and automotive applications.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Quality Assurance</h3>
+                    <p>Strict quality control from raw material inspection to final testing. Every crankshaft meets OEM specifications.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Adequate stock for popular models. Samples shipped within 3-5 days. Bulk orders delivered on time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Competitive Pricing</h3>
+                    <p>Factory-direct pricing with no middlemen. Volume discounts available for wholesale and distributors.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Technical Support</h3>
+                    <p>Professional engineering team provides technical consultation and custom solution development.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Customer Service</h3>
+                    <p>Dedicated sales team responds within 24 hours. After-sales support ensures your satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-home">
+        <div class="container">
+            <div class="about-home-content">
+                <div class="about-home-image">
+                    <img src="images/crankshaft-2.jpg" alt="Demahe Factory">
+                    <div class="img-badge">
+                        <strong>19+</strong>
+                        <span>Years of Excellence</span>
+                    </div>
+                </div>
+                <div class="about-home-text">
+                    <h2>About Demahe Power Technology</h2>
+                    <p>Founded in 2007 in Zhengzhou, China, Demahe (Henan) Power Technology Co., Ltd. is a leading manufacturer specializing in automotive engine crankshafts.</p>
+                    <p>With 19+ years of experience, we supply high-quality crankshafts for Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi and other global brands. Our products are trusted by customers in over 50 countries.</p>
+                    <div class="about-features">
+                        <div class="about-feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>OEM Quality Standards</span>
+                        </div>
+                        <div class="about-feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Advanced CNC Equipment</span>
+                        </div>
+                        <div class="about-feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Rigorous Quality Testing</span>
+                        </div>
+                        <div class="about-feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Global Shipping</span>
+                        </div>
+                    </div>
+                    <a href="about.html" class="btn btn-primary">
+                        Learn More About Us
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Find Your Perfect Crankshaft?</h2>
+            <p>Get a free quote today and experience the Demahe difference</p>
+            <a href="contact.html" class="btn btn-primary" style="font-size: 16px; padding: 15px 35px;">
+                <i class="fas fa-envelope"></i>
+                Get a Free Quote
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer (loaded by JS) -->
+    <div id="site-footer"></div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <script>
+        // Load featured products after page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait for products data to load
+            const checkProducts = setInterval(() => {
+                if (typeof allProducts !== 'undefined' && allProducts.length > 0) {
+                    renderFeaturedProducts('featured-products', 6);
+                    clearInterval(checkProducts);
+                }
+            }, 100);
+            
+            // Stop checking after 5 seconds
+            setTimeout(() => clearInterval(checkProducts), 5000);
+        });
+    </script>
+</body>
+</html>
