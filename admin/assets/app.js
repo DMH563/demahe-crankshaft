@@ -2158,6 +2158,181 @@
     });
   }
 
+  /* ================= 文字样式 ================= */
+  var FONT_CHOICES = {
+    en: [['system', '系统默认（无衬线）'], ['Inter', 'Inter'], ['Roboto', 'Roboto'], ['Open Sans', 'Open Sans'], ['Montserrat', 'Montserrat']],
+    zh: [['system', '系统默认（苹方 / 微软雅黑）'], ['Noto Sans SC', 'Noto Sans SC 思源黑体']],
+    ar: [['system', '系统默认'], ['Noto Kufi Arabic', 'Noto Kufi Arabic'], ['Noto Naskh Arabic', 'Noto Naskh Arabic']]
+  };
+
+  var THEME_DEFAULTS = {
+    font_en: 'system', font_zh: 'system', font_ar: 'system',
+    scale: 1, heading_color: '', text_color: '',
+    hero_align: 'left', section_align: 'center'
+  };
+
+  function ensureTheme() {
+    if (S.themeDraft) return Promise.resolve(S.themeDraft);
+    return rawJSON('content/settings/theme.json').then(function (d) {
+      S.themeDraft = Object.assign({}, THEME_DEFAULTS, d || {});
+      return S.themeDraft;
+    });
+  }
+
+  function themeSelect(key, label, opts) {
+    var t = S.themeDraft;
+    return '<div class="f"><label>' + esc(label) + '</label><select class="field" data-theme="' + key + '">' +
+      opts.map(function (o) {
+        return '<option value="' + esc(o[0]) + '"' + (String(t[key] || 'system') === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
+      }).join('') + '</select></div>';
+  }
+
+  function themeSeg(key, label, opts) {
+    var t = S.themeDraft;
+    return '<div class="f"><label>' + esc(label) + '</label><div class="seg">' +
+      opts.map(function (o) {
+        var on = String(t[key]) === o[0];
+        return '<button type="button" class="' + (on ? 'on' : '') + '" data-align-key="' + key + '" data-align-val="' + o[0] + '">' + esc(o[1]) + '</button>';
+      }).join('') + '</div></div>';
+  }
+
+  function themeColor(key, label, fallback, hint) {
+    var val = S.themeDraft[key] || fallback;
+    return '<div class="f"><label>' + esc(label) + '</label><div class="ty-color-row">' +
+      '<input type="color" data-theme="' + key + '" value="' + esc(val) + '">' +
+      '<input type="text" class="field" data-theme="' + key + '" value="' + esc(S.themeDraft[key] || '') + '" placeholder="' + esc(fallback) + '">' +
+      '<button type="button" class="btn sm ghost" data-color-reset="' + key + '">默认</button>' +
+      '</div><div class="fhint">' + esc(hint) + '</div></div>';
+  }
+
+  function updateThemePreview(root) {
+    var box = $('#ty-preview', root);
+    if (!box) return;
+    var t = S.themeDraft;
+    var fonts = [];
+    ['font_zh', 'font_ar', 'font_en'].forEach(function (k) {
+      if (t[k] && t[k] !== 'system') fonts.push('"' + t[k] + '"');
+    });
+    box.style.fontFamily = fonts.concat(['-apple-system', '"Microsoft YaHei"', 'sans-serif']).join(', ');
+    box.style.fontSize = (16 * (t.scale || 1)).toFixed(1) + 'px';
+    var h = $('#ty-preview-h', root);
+    var p = $('#ty-preview-p', root);
+    var align = t.hero_align === 'center' ? 'center' : 'left';
+    if (h) { h.style.color = t.heading_color || '#1a365d'; h.style.textAlign = align; }
+    if (p) { p.style.color = t.text_color || '#718096'; p.style.textAlign = align; }
+  }
+
+  function typographyView() {
+    if (!S.themeDraft) {
+      ensureTheme().then(function () { if (S.view === 'typography') renderView('typography'); });
+      return '<div class="loading"><div class="spinner"></div>正在读取样式配置…</div>';
+    }
+    var t = S.themeDraft;
+    var pct = Math.round((t.scale || 1) * 100);
+
+    return '' +
+      '<div class="page-head"><div><h1>🅰️ 文字样式 <span class="en">Typography</span></h1>' +
+        '<div class="desc">统一调整前台字体、字号、文字颜色与对齐方式，三种语言同时生效。保存后约 1 分钟上线。</div></div>' +
+        '<div class="head-actions"><button class="btn primary" id="ty-save">保存并发布</button></div></div>' +
+
+      '<div class="card"><div class="card-head"><h2>效果预览</h2><span class="hint">示意用，实际以保存后的前台为准</span></div>' +
+        '<div class="ty-preview" id="ty-preview">' +
+          '<h3 id="ty-preview-h" style="margin:0 0 8px">高品质曲轴制造商</h3>' +
+          '<p id="ty-preview-p" style="margin:0">19 年以上制造经验，50 余款型号覆盖主流汽车品牌。</p>' +
+        '</div></div>' +
+
+      '<div class="card"><div class="card-head"><h2>字体</h2><span class="hint">按语言分别设置，浏览器会自动匹配对应字符</span></div>' +
+        '<div class="ty-grid">' +
+          themeSelect('font_en', '英文字体', FONT_CHOICES.en) +
+          themeSelect('font_zh', '中文字体', FONT_CHOICES.zh) +
+          themeSelect('font_ar', '阿拉伯语字体', FONT_CHOICES.ar) +
+        '</div></div>' +
+
+      '<div class="card"><div class="card-head"><h2>字号</h2><span class="hint">影响全站所有文字，100% 为当前标准大小</span></div>' +
+        '<div class="ty-row">' +
+          '<input type="range" id="ty-scale" min="85" max="125" step="5" value="' + pct + '" style="flex:1">' +
+          '<b id="ty-scale-val" style="width:56px;text-align:right">' + pct + '%</b>' +
+        '</div></div>' +
+
+      '<div class="card"><div class="card-head"><h2>文字颜色</h2><span class="hint">留空或点「默认」恢复原始配色</span></div>' +
+        '<div class="ty-grid" style="grid-template-columns:repeat(2,1fr)">' +
+          themeColor('heading_color', '标题颜色', '#1a365d', '用于区块标题、产品名称、卡片标题') +
+          themeColor('text_color', '次要文字颜色', '#718096', '用于说明文字、简介、辅助信息') +
+        '</div></div>' +
+
+      '<div class="card"><div class="card-head"><h2>位置与对齐</h2><span class="hint">调整文案在版块中的水平位置</span></div>' +
+        '<div class="ty-grid" style="grid-template-columns:repeat(2,1fr)">' +
+          themeSeg('hero_align', '首屏文案', [['left', '左对齐'], ['center', '居中']]) +
+          themeSeg('section_align', '区块标题', [['center', '居中'], ['left', '左对齐']]) +
+        '</div></div>';
+  }
+
+  function saveTheme() {
+    if (PREVIEW) { toast('预览模式：未保存'); return; }
+    api('/api/content', {
+      method: 'POST',
+      body: { action: 'save', type: 'settings', slug: 'theme', data: S.themeDraft, label: 'theme' }
+    }).then(function () {
+      toast('样式已保存，约 1 分钟生效', 'ok');
+    }).catch(function (e) { toast('保存失败：' + e.message, 'err'); });
+  }
+
+  function bindTypography(root) {
+    function onChange(e) {
+      var el = e.target;
+      var key = el.getAttribute('data-theme');
+      if (!key) return;
+      if (key === 'scale') return;
+      S.themeDraft[key] = el.value;
+      if (el.type === 'color') {
+        var twin = root.querySelector('input[type="text"][data-theme="' + key + '"]');
+        if (twin) twin.value = el.value;
+      } else if (el.type === 'text') {
+        var twin2 = root.querySelector('input[type="color"][data-theme="' + key + '"]');
+        if (twin2 && /^#[0-9a-fA-F]{6}$/.test(el.value)) twin2.value = el.value;
+      }
+      updateThemePreview(root);
+    }
+
+    root.addEventListener('change', onChange);
+    root.addEventListener('input', function (e) {
+      if (e.target.id !== 'ty-scale') return;
+      var pct = parseInt(e.target.value, 10);
+      S.themeDraft.scale = pct / 100;
+      var lab = $('#ty-scale-val', root);
+      if (lab) lab.textContent = pct + '%';
+      updateThemePreview(root);
+    });
+
+    root.addEventListener('click', function (e) {
+      var seg = e.target.closest('[data-align-key]');
+      if (seg) {
+        var key = seg.getAttribute('data-align-key');
+        S.themeDraft[key] = seg.getAttribute('data-align-val');
+        $$('[data-align-key="' + key + '"]', root).forEach(function (b) {
+          b.classList.toggle('on', b === seg);
+        });
+        updateThemePreview(root);
+        return;
+      }
+      var reset = e.target.closest('[data-color-reset]');
+      if (reset) {
+        var k = reset.getAttribute('data-color-reset');
+        S.themeDraft[k] = '';
+        var txt = root.querySelector('input[type="text"][data-theme="' + k + '"]');
+        var col = root.querySelector('input[type="color"][data-theme="' + k + '"]');
+        if (txt) txt.value = '';
+        if (col) col.value = k === 'heading_color' ? '#1a365d' : '#718096';
+        updateThemePreview(root);
+      }
+    });
+
+    var save = $('#ty-save', root);
+    if (save) save.onclick = saveTheme;
+
+    updateThemePreview(root);
+  }
+
   var VIEW_META = {
     inquiries: { title: '询盘管理', render: inquiriesView, bind: bindInquiries },
     hot: { title: '爆款产品', render: hotView, bind: bindHot },
@@ -2165,6 +2340,7 @@
     brands: { title: '品牌管理', render: brandsView, bind: bindBrands },
     pages: { title: '页面管理', render: pagesView, bind: bindPages },
     images: { title: '图片管理', render: imagesView, bind: bindImages },
+    typography: { title: '文字样式', render: typographyView, bind: bindTypography },
     settings: { title: '全局设置', render: settingsView, bind: bindSettings }
   };
 

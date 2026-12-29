@@ -202,9 +202,65 @@ async function applyThemeImages() {
     }
 }
 
+const GOOGLE_FONTS = {
+    'Inter': 'Inter:wght@400;500;600;700',
+    'Roboto': 'Roboto:wght@400;500;700',
+    'Open Sans': 'Open+Sans:wght@400;500;600;700',
+    'Montserrat': 'Montserrat:wght@400;500;600;700',
+    'Noto Sans SC': 'Noto+Sans+SC:wght@400;500;700',
+    'Noto Kufi Arabic': 'Noto+Kufi+Arabic:wght@400;500;700',
+    'Noto Naskh Arabic': 'Noto+Naskh+Arabic:wght@400;500;700'
+};
+
+function loadFontFamily(name) {
+    const spec = GOOGLE_FONTS[name];
+    if (!spec) return;
+    const id = 'gf-' + name.replace(/\s+/g, '-').toLowerCase();
+    if (document.getElementById(id)) return;
+    const link = document.createElement('link');
+    link.id = id;
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=' + spec + '&display=swap';
+    document.head.appendChild(link);
+}
+
+async function applyTheme() {
+    try {
+        const r = await fetch('/content/settings/theme.json', { cache: 'no-cache' });
+        if (!r.ok) return;
+        const t = await r.json();
+        const custom = [];
+        ['font_zh', 'font_ar', 'font_en'].forEach((k) => {
+            const v = t[k];
+            if (v && v !== 'system') {
+                loadFontFamily(v);
+                custom.push('"' + v + '"');
+            }
+        });
+        const stack = custom.concat([
+            '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto',
+            '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'
+        ]).join(', ');
+        const root = document.documentElement;
+        root.style.setProperty('--font-stack', stack);
+
+        const scale = Number(t.scale);
+        if (scale >= 0.8 && scale <= 1.3) root.style.setProperty('--fs', String(scale));
+
+        if (t.heading_color) root.style.setProperty('--c-heading', t.heading_color);
+        if (t.text_color) root.style.setProperty('--c-text', t.text_color);
+
+        document.body.classList.toggle('hero-center', t.hero_align === 'center');
+        document.body.classList.toggle('section-left', t.section_align === 'left');
+    } catch (e) {
+        // 样式配置为可选项，读取失败时使用默认值
+    }
+}
+
 async function loadComponents() {
     const settings = await loadSiteSettings();
     if (window.setI18nOverride) window.setI18nOverride(settings.i18n || {});
+    applyTheme();
     applyThemeImages();
     const contact = settings.contact || {};
     const email = contact.email || 'demahe.henan@gmail.com';

@@ -388,6 +388,24 @@ table.grid .num { font-variant-numeric: tabular-nums; }
   .media { flex-wrap: wrap; }
 }
 
+/* 文字样式 */
+.ty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 16px; }
+.ty-row { display: flex; align-items: center; gap: 14px; padding: 18px 16px; }
+.ty-preview { padding: 20px 16px; background: #f7fafc; border-top: 1px solid #eef2f7; }
+.ty-preview h3 { font-size: 22px; }
+.ty-preview p { font-size: 14px; }
+.ty-color-row { display: flex; gap: 8px; align-items: center; }
+.ty-color-row input[type="color"] {
+  width: 46px; height: 34px; padding: 2px; border: 1px solid #dbe3ec;
+  border-radius: 8px; background: #fff; cursor: pointer; flex: 0 0 auto;
+}
+.ty-color-row input[type="text"] { flex: 1; min-width: 0; }
+.ty-color-row .btn { flex: 0 0 auto; }
+.fhint { font-size: 11.5px; color: var(--soft); margin-top: 5px; }
+@media (max-width: 900px) {
+  .ty-grid { grid-template-columns: 1fr !important; }
+}
+
 /* 列表编辑器 */
 .list-editor { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .list-item { border-bottom: 1px solid var(--line-2); background: #fff; }

@@ -11,29 +11,13 @@
   "overview": {
     "title": "Company Overview",
     "paragraphs": "Demahe (Henan) Power Technology Co., Ltd. was founded in 2007 in Zhengzhou, China. With 19+ years of dedicated experience, we have become a leading manufacturer and supplier of automotive engine crankshafts.\n\nOur company specializes in the research, development, production, and sales of high-quality crankshafts for passenger cars, commercial vehicles, and industrial applications. We serve customers worldwide with products that meet or exceed OEM specifications.\n\nWe currently offer 50+ crankshaft models covering major automotive brands including Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi, Mercedes-Benz, and more.",
-    "image": "/images/uploads/20261229-1-ivj8.avif"
+    "image": "images/crankshaft-3.jpg"
   },
   "stats": [
-    {
-      "number": "19",
-      "suffix": "+",
-      "label": "Years Experience"
-    },
-    {
-      "number": "50",
-      "suffix": "+",
-      "label": "Product Models"
-    },
-    {
-      "number": "15",
-      "suffix": "+",
-      "label": "Brands Covered"
-    },
-    {
-      "number": "50",
-      "suffix": "+",
-      "label": "Countries Served"
-    }
+    { "number": "19", "suffix": "+", "label": "Years Experience" },
+    { "number": "50", "suffix": "+", "label": "Product Models" },
+    { "number": "15", "suffix": "+", "label": "Brands Covered" },
+    { "number": "50", "suffix": "+", "label": "Countries Served" }
   ],
   "core": {
     "title": "Core Business",
@@ -47,102 +31,36 @@
     "title": "Factory & Production Capability",
     "subtitle": "Advanced manufacturing facilities ensure consistent quality and efficient production",
     "items": [
-      {
-        "icon": "fas fa-microchip",
-        "title": "CNC Machining",
-        "description": "Precision CNC turning and milling centers ensure dimensional accuracy within microns."
-      },
-      {
-        "icon": "fas fa-gem",
-        "title": "Precision Grinding",
-        "description": "High-precision grinding machines for perfect surface finish and journal roundness."
-      },
-      {
-        "icon": "fas fa-balance-scale",
-        "title": "Dynamic Balancing",
-        "description": "Computerized dynamic balancing ensures smooth engine operation at all RPMs."
-      },
-      {
-        "icon": "fas fa-fire",
-        "title": "Heat Treatment",
-        "description": "Induction hardening and nitriding for superior surface durability and wear resistance."
-      },
-      {
-        "icon": "fas fa-spray-can",
-        "title": "Surface Treatment",
-        "description": "Nitriding, shot peening, and anti-rust coating for extended service life."
-      },
-      {
-        "icon": "fas fa-clipboard-check",
-        "title": "Automated Inspection",
-        "description": "Automated inspection stations verify every dimension and specification."
-      }
+      { "icon": "fas fa-microchip", "title": "CNC Machining", "description": "Precision CNC turning and milling centers ensure dimensional accuracy within microns." },
+      { "icon": "fas fa-gem", "title": "Precision Grinding", "description": "High-precision grinding machines for perfect surface finish and journal roundness." },
+      { "icon": "fas fa-balance-scale", "title": "Dynamic Balancing", "description": "Computerized dynamic balancing ensures smooth engine operation at all RPMs." },
+      { "icon": "fas fa-fire", "title": "Heat Treatment", "description": "Induction hardening and nitriding for superior surface durability and wear resistance." },
+      { "icon": "fas fa-spray-can", "title": "Surface Treatment", "description": "Nitriding, shot peening, and anti-rust coating for extended service life." },
+      { "icon": "fas fa-clipboard-check", "title": "Automated Inspection", "description": "Automated inspection stations verify every dimension and specification." }
     ]
   },
   "engineering": {
     "title": "Engineering & Technical Expertise",
     "subtitle": "Our engineering team ensures every product meets the highest standards",
     "items": [
-      {
-        "icon": "fas fa-drafting-compass",
-        "title": "CAD/CAM Design",
-        "description": "Advanced CAD/CAM software for product development and CNC programming."
-      },
-      {
-        "icon": "fas fa-flask",
-        "title": "Material Science",
-        "description": "Expertise in cast iron and forged steel materials with optimal heat treatment."
-      },
-      {
-        "icon": "fas fa-crosshairs",
-        "title": "Precision Machining",
-        "description": "Micron-level precision in all critical dimensions for perfect fitment."
-      },
-      {
-        "icon": "fas fa-cog",
-        "title": "Process Optimization",
-        "description": "Continuous improvement of manufacturing processes for efficiency and quality."
-      },
-      {
-        "icon": "fas fa-chart-line",
-        "title": "Balancing Technology",
-        "description": "Advanced dynamic balancing technology for smooth engine performance."
-      },
-      {
-        "icon": "fas fa-arrow-up",
-        "title": "Continuous Improvement",
-        "description": "Ongoing R&D to enhance product performance and manufacturing techniques."
-      }
+      { "icon": "fas fa-drafting-compass", "title": "CAD/CAM Design", "description": "Advanced CAD/CAM software for product development and CNC programming." },
+      { "icon": "fas fa-flask", "title": "Material Science", "description": "Expertise in cast iron and forged steel materials with optimal heat treatment." },
+      { "icon": "fas fa-crosshairs", "title": "Precision Machining", "description": "Micron-level precision in all critical dimensions for perfect fitment." },
+      { "icon": "fas fa-cog", "title": "Process Optimization", "description": "Continuous improvement of manufacturing processes for efficiency and quality." },
+      { "icon": "fas fa-chart-line", "title": "Balancing Technology", "description": "Advanced dynamic balancing technology for smooth engine performance." },
+      { "icon": "fas fa-arrow-up", "title": "Continuous Improvement", "description": "Ongoing R&D to enhance product performance and manufacturing techniques." }
     ]
   },
   "quality": {
     "title": "Quality Assurance",
     "subtitle": "Every crankshaft undergoes rigorous quality control before shipment",
     "items": [
-      {
-        "title": "Raw Material Inspection",
-        "description": "Material composition testing and microstructure analysis"
-      },
-      {
-        "title": "In-Process Dimensional Check",
-        "description": "Multi-stage dimensional verification during machining"
-      },
-      {
-        "title": "Hardness Testing",
-        "description": "Surface hardness verification after heat treatment"
-      },
-      {
-        "title": "Dynamic Balance Test",
-        "description": "Precision balancing within strict tolerance"
-      },
-      {
-        "title": "Surface Quality Inspection",
-        "description": "Visual inspection and surface roughness measurement"
-      },
-      {
-        "title": "Final Inspection & Packaging",
-        "description": "Complete inspection and rust-proof packaging"
-      }
+      { "title": "Raw Material Inspection", "description": "Material composition testing and microstructure analysis" },
+      { "title": "In-Process Dimensional Check", "description": "Multi-stage dimensional verification during machining" },
+      { "title": "Hardness Testing", "description": "Surface hardness verification after heat treatment" },
+      { "title": "Dynamic Balance Test", "description": "Precision balancing within strict tolerance" },
+      { "title": "Surface Quality Inspection", "description": "Visual inspection and surface roughness measurement" },
+      { "title": "Final Inspection & Packaging", "description": "Complete inspection and rust-proof packaging" }
     ]
   },
   "cta": {
