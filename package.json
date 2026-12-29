@@ -1,0 +1,12 @@
+{
+  "name": "demahe-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demahe crankshaft B2B website with Netlify CMS and automatic hot-product statistics",
+  "scripts": {
+    "build": "node scripts/build-index.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
