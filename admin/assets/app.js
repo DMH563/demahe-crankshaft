@@ -204,6 +204,14 @@
       });
   }
 
+  // 样式配置优先读站点自身文件（后台保存后部署最快生效），失败再回退 GitHub 原始文件
+  function settingsJSON(path) {
+    return fetch('/' + path + '?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (d) { return d || rawJSON(path); });
+  }
+
   function loadContent() {
     return api('/api/content?action=index').then(function (idx) {
       S.index = idx;
@@ -2262,8 +2270,8 @@
   function ensureTheme() {
     if (S.themeDraft) return Promise.resolve();
     return Promise.all([
-      rawJSON('content/settings/theme.json'),
-      rawJSON('content/settings/typography.json')
+      settingsJSON('content/settings/theme.json'),
+      settingsJSON('content/settings/typography.json')
     ]).then(function (res) {
       S.themeDraft = Object.assign({}, THEME_DEFAULTS, res[0] || {});
       S.typoDraft = Object.assign({ slots: {} }, res[1] || {});
