@@ -257,10 +257,57 @@ async function applyTheme() {
     }
 }
 
+const TYPO_SCOPE = {
+    header: '',
+    home: '[data-page="home"]',
+    products: '[data-page="products"]',
+    about: '[data-page="about"]',
+    contact: '[data-page="contact"]'
+};
+
+async function applyTypography() {
+    try {
+        const r = await fetch('/content/settings/typography.json', { cache: 'no-cache' });
+        if (!r.ok) return;
+        const data = await r.json();
+        const slots = data.slots || {};
+        const rules = [];
+        Object.keys(slots).forEach((key) => {
+            const cfg = slots[key] || {};
+            const i = key.indexOf(':');
+            if (i < 0) return;
+            const group = key.slice(0, i);
+            const sel = key.slice(i + 1).trim();
+            if (!(group in TYPO_SCOPE) || !sel) return;
+            const decl = [];
+            if (cfg.font && cfg.font !== 'system') {
+                loadFontFamily(cfg.font);
+                decl.push('font-family:"' + cfg.font + '",var(--font-stack)!important');
+            }
+            if (cfg.size) decl.push('font-size:calc(' + Number(cfg.size) + 'px * var(--fs,1))!important');
+            if (cfg.weight) decl.push('font-weight:' + Number(cfg.weight) + '!important');
+            if (cfg.color) decl.push('color:' + cfg.color + '!important');
+            if (cfg.align) decl.push('text-align:' + cfg.align + '!important');
+            if (!decl.length) return;
+            rules.push('body' + TYPO_SCOPE[group] + ' ' + sel + '{' + decl.join(';') + '}');
+        });
+        const old = document.getElementById('typo-style');
+        if (old) old.remove();
+        if (!rules.length) return;
+        const style = document.createElement('style');
+        style.id = 'typo-style';
+        style.textContent = rules.join('\n');
+        document.head.appendChild(style);
+    } catch (e) {
+        // 逐区块样式为可选配置
+    }
+}
+
 async function loadComponents() {
     const settings = await loadSiteSettings();
     if (window.setI18nOverride) window.setI18nOverride(settings.i18n || {});
     applyTheme();
+    applyTypography();
     applyThemeImages();
     const contact = settings.contact || {};
     const email = contact.email || 'demahe.henan@gmail.com';

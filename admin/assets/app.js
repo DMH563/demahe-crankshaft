@@ -2165,6 +2165,94 @@
     ar: [['system', '系统默认'], ['Noto Kufi Arabic', 'Noto Kufi Arabic'], ['Noto Naskh Arabic', 'Noto Naskh Arabic']]
   };
 
+  var SLOT_FONTS = [
+    ['system', '默认字体'], ['Inter', 'Inter'], ['Roboto', 'Roboto'], ['Open Sans', 'Open Sans'],
+    ['Montserrat', 'Montserrat'], ['Noto Sans SC', 'Noto Sans SC'], ['Noto Kufi Arabic', 'Noto Kufi Arabic'],
+    ['Noto Naskh Arabic', 'Noto Naskh Arabic']
+  ];
+
+  var TYPO_GROUPS = [
+    { k: 'header', t: '页头页脚', items: [
+      { sel: '.logo span', label: '品牌名称' },
+      { sel: '.nav-menu a', label: '导航菜单' },
+      { sel: '.nav-right .btn', label: '导航询价按钮' },
+      { sel: '.lang-switch a', label: '语言切换' },
+      { sel: '.mobile-menu a', label: '手机端菜单' },
+      { sel: '.footer-col h3', label: '页脚栏目标题' },
+      { sel: '.footer-col p', label: '页脚说明文字' },
+      { sel: '.footer-col ul li a', label: '页脚链接' },
+      { sel: '.footer-bottom', label: '页脚版权' }
+    ] },
+    { k: 'home', t: '首页', items: [
+      { sel: '.hero-text h1', label: '首屏主标题' },
+      { sel: '.hero-text p', label: '首屏副标题' },
+      { sel: '.hero-buttons .btn', label: '首屏按钮' },
+      { sel: '.stat-number', label: '数据指标数字' },
+      { sel: '.stat-label', label: '数据指标说明' },
+      { sel: '.section-title h2', label: '区块标题' },
+      { sel: '.section-title p', label: '区块副标题' },
+      { sel: '.feature-card h3', label: '优势卡片标题' },
+      { sel: '.feature-card p', label: '优势卡片说明' },
+      { sel: '.products-more .btn', label: '查看全部产品按钮' },
+      { sel: '.about-home-text h2', label: '公司简介标题' },
+      { sel: '.about-home-text > p', label: '公司简介正文' },
+      { sel: '.about-feature-item span', label: '简介要点文字' },
+      { sel: '.about-home-text .btn', label: '简介区按钮' },
+      { sel: '.cta h2', label: '底部转化标题' },
+      { sel: '.cta p', label: '底部转化说明' },
+      { sel: '.cta .btn', label: '底部转化按钮' }
+    ] },
+    { k: 'products', t: '产品页', items: [
+      { sel: '.page-banner h1', label: '页面横幅标题' },
+      { sel: '.page-banner p', label: '页面横幅副标题' },
+      { sel: '.section-title h2', label: '区块标题' },
+      { sel: '.section-title p', label: '区块副标题' },
+      { sel: '.search-box input', label: '搜索框文字' },
+      { sel: '.brand-filter', label: '品牌筛选按钮' },
+      { sel: '.products-count', label: '结果统计文字' },
+      { sel: '.no-results', label: '无结果提示' },
+      { sel: '.load-more .btn', label: '加载更多按钮' },
+      { sel: '.cta h2', label: '底部转化标题' },
+      { sel: '.cta p', label: '底部转化说明' },
+      { sel: '.cta .btn', label: '底部转化按钮' }
+    ] },
+    { k: 'about', t: '关于页', items: [
+      { sel: '.page-banner h1', label: '页面横幅标题' },
+      { sel: '.page-banner p', label: '页面横幅副标题' },
+      { sel: '.about-section h2', label: '版块标题' },
+      { sel: '.about-section p', label: '版块正文' },
+      { sel: '.about-section ul li', label: '正文列表' },
+      { sel: '.about-grid-2 h3', label: '业务版块小标题' },
+      { sel: '.factory-card h3', label: '工厂卡片标题' },
+      { sel: '.factory-card p', label: '工厂卡片说明' },
+      { sel: '.quality-step h4', label: '质检步骤标题' },
+      { sel: '.quality-step p', label: '质检步骤说明' },
+      { sel: '.about-stat-item h3', label: '数据数字' },
+      { sel: '.about-stat-item p', label: '数据说明' },
+      { sel: '.cta h2', label: '底部转化标题' },
+      { sel: '.cta p', label: '底部转化说明' },
+      { sel: '.cta .btn', label: '底部转化按钮' }
+    ] },
+    { k: 'contact', t: '联系页', items: [
+      { sel: '.page-banner h1', label: '页面横幅标题' },
+      { sel: '.page-banner p', label: '页面横幅副标题' },
+      { sel: '.contact-info h2', label: '联系信息标题' },
+      { sel: '.contact-info-text h4', label: '联系信息小标题' },
+      { sel: '.contact-info-text p', label: '联系信息文字' },
+      { sel: '.contact-info-text a', label: 'WhatsApp 链接' },
+      { sel: '.contact-form h2', label: '表单标题' },
+      { sel: '.contact-form > p', label: '表单说明' },
+      { sel: '.form-group label', label: '表单字段标签' },
+      { sel: '.form-group input', label: '输入框文字' },
+      { sel: '.form-group select', label: '下拉框文字' },
+      { sel: '.form-group textarea', label: '多行输入文字' },
+      { sel: '.contact-form .btn', label: '提交按钮' },
+      { sel: '.contact-process h3', label: '合作流程标题' },
+      { sel: '.process-step h4', label: '流程步骤标题' },
+      { sel: '.process-step p', label: '流程步骤说明' }
+    ] }
+  ];
+
   var THEME_DEFAULTS = {
     font_en: 'system', font_zh: 'system', font_ar: 'system',
     scale: 1, heading_color: '', text_color: '',
@@ -2172,10 +2260,14 @@
   };
 
   function ensureTheme() {
-    if (S.themeDraft) return Promise.resolve(S.themeDraft);
-    return rawJSON('content/settings/theme.json').then(function (d) {
-      S.themeDraft = Object.assign({}, THEME_DEFAULTS, d || {});
-      return S.themeDraft;
+    if (S.themeDraft) return Promise.resolve();
+    return Promise.all([
+      rawJSON('content/settings/theme.json'),
+      rawJSON('content/settings/typography.json')
+    ]).then(function (res) {
+      S.themeDraft = Object.assign({}, THEME_DEFAULTS, res[0] || {});
+      S.typoDraft = Object.assign({ slots: {} }, res[1] || {});
+      S.typoDraft.slots = S.typoDraft.slots || {};
     });
   }
 
@@ -2222,6 +2314,86 @@
     if (p) { p.style.color = t.text_color || '#718096'; p.style.textAlign = align; }
   }
 
+  function slotKey(g, sel) { return g.k + ':' + sel; }
+
+  function slotCfg(key) {
+    return (S.typoDraft && S.typoDraft.slots && S.typoDraft.slots[key]) || {};
+  }
+
+  function slotFilled(cfg) {
+    return !!(cfg.font || cfg.size || cfg.weight || cfg.color || cfg.align);
+  }
+
+  function slotStyle(cfg) {
+    var s = '';
+    if (cfg.font && cfg.font !== 'system') s += 'font-family:"' + cfg.font + '",sans-serif;';
+    if (cfg.size) s += 'font-size:' + Number(cfg.size) + 'px;';
+    if (cfg.weight) s += 'font-weight:' + Number(cfg.weight) + ';';
+    if (cfg.color) s += 'color:' + cfg.color + ';';
+    if (cfg.align) s += 'text-align:' + cfg.align + ';';
+    return s;
+  }
+
+  var ADMIN_GOOGLE_FONTS = {
+    'Inter': 'Inter:wght@400;500;600;700',
+    'Roboto': 'Roboto:wght@400;500;700',
+    'Open Sans': 'Open+Sans:wght@400;500;600;700',
+    'Montserrat': 'Montserrat:wght@400;500;600;700',
+    'Noto Sans SC': 'Noto+Sans+SC:wght@400;500;700',
+    'Noto Kufi Arabic': 'Noto+Kufi+Arabic:wght@400;500;700',
+    'Noto Naskh Arabic': 'Noto+Naskh+Arabic:wght@400;500;700'
+  };
+
+  function loadAdminFont(name) {
+    var spec = ADMIN_GOOGLE_FONTS[name];
+    if (!spec) return;
+    var id = 'af-' + name.replace(/\s+/g, '-').toLowerCase();
+    if (document.getElementById(id)) return;
+    var link = document.createElement('link');
+    link.id = id;
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=' + spec + '&display=swap';
+    document.head.appendChild(link);
+  }
+
+  function slotRow(g, item) {
+    var key = slotKey(g, item.sel);
+    var cfg = slotCfg(key);
+    if (cfg.font) loadAdminFont(cfg.font);
+
+    var fonts = SLOT_FONTS.map(function (f) {
+      return '<option value="' + esc(f[0]) + '"' + ((cfg.font || 'system') === f[0] ? ' selected' : '') + '>' + esc(f[1]) + '</option>';
+    }).join('');
+
+    var weights = [['', '默认'], ['400', '常规 400'], ['500', '中等 500'], ['600', '半粗 600'], ['700', '加粗 700'], ['800', '特粗 800']].map(function (w) {
+      return '<option value="' + w[0] + '"' + (String(cfg.weight || '') === w[0] ? ' selected' : '') + '>' + w[1] + '</option>';
+    }).join('');
+
+    var aligns = [['', '默认'], ['left', '左对齐'], ['center', '居中'], ['right', '右对齐']].map(function (a) {
+      return '<option value="' + a[0] + '"' + (String(cfg.align || '') === a[0] ? ' selected' : '') + '>' + a[1] + '</option>';
+    }).join('');
+
+    return '<div class="ty-slot">' +
+      '<div class="ty-slot-head">' +
+        '<b>' + esc(item.label) + '</b>' +
+        '<code>' + esc(item.sel) + '</code>' +
+        (slotFilled(cfg) ? '<span class="badge on">已自定义</span>' : '<span class="badge">默认</span>') +
+        '<button type="button" class="btn sm ghost" data-slot-reset="' + esc(key) + '">恢复默认</button>' +
+      '</div>' +
+      '<div class="ty-slot-grid">' +
+        '<div class="f"><label>字体</label><select class="field" data-slot="' + esc(key) + '" data-prop="font">' + fonts + '</select></div>' +
+        '<div class="f"><label>字号 (px)</label><input type="number" class="field" min="8" max="96" step="1" placeholder="默认" data-slot="' + esc(key) + '" data-prop="size" value="' + (cfg.size || '') + '"></div>' +
+        '<div class="f"><label>字重</label><select class="field" data-slot="' + esc(key) + '" data-prop="weight">' + weights + '</select></div>' +
+        '<div class="f"><label>颜色</label><div class="ty-color-row">' +
+          '<input type="color" data-slot="' + esc(key) + '" data-prop="color" value="' + esc(cfg.color || '#1a365d') + '">' +
+          '<input type="text" class="field" data-slot="' + esc(key) + '" data-prop="color" value="' + esc(cfg.color || '') + '" placeholder="默认">' +
+        '</div></div>' +
+        '<div class="f"><label>对齐</label><select class="field" data-slot="' + esc(key) + '" data-prop="align">' + aligns + '</select></div>' +
+      '</div>' +
+      '<div class="ty-demo" data-demo="' + esc(key) + '" style="' + slotStyle(cfg) + '">' + esc(item.sample || ('Aa 曲轴 Crankshaft · ' + item.label)) + '</div>' +
+    '</div>';
+  }
+
   function typographyView() {
     if (!S.themeDraft) {
       ensureTheme().then(function () { if (S.view === 'typography') renderView('typography'); });
@@ -2229,57 +2401,94 @@
     }
     var t = S.themeDraft;
     var pct = Math.round((t.scale || 1) * 100);
+    var g = TYPO_GROUPS.filter(function (x) { return x.k === S.typoGroup; })[0] || TYPO_GROUPS[0];
+    S.typoGroup = g.k;
+
+    var tabs = TYPO_GROUPS.map(function (x) {
+      var n = x.items.filter(function (it) { return slotFilled(slotCfg(slotKey(x, it.sel))); }).length;
+      return '<button data-group="' + x.k + '" class="' + (x.k === g.k ? 'on' : '') + '">' + esc(x.t) +
+        (n ? '<i>' + n + '</i>' : '') + '</button>';
+    }).join('');
+
+    var rows = g.items.map(function (it) { return slotRow(g, it); }).join('');
 
     return '' +
       '<div class="page-head"><div><h1>🅰️ 文字样式 <span class="en">Typography</span></h1>' +
-        '<div class="desc">统一调整前台字体、字号、文字颜色与对齐方式，三种语言同时生效。保存后约 1 分钟上线。</div></div>' +
+        '<div class="desc">除产品卡片外，前台每一处文字都可单独调整字体、字号、字重、颜色和对齐。留空即沿用默认样式，三种语言同时生效。</div></div>' +
         '<div class="head-actions"><button class="btn primary" id="ty-save">保存并发布</button></div></div>' +
 
-      '<div class="card"><div class="card-head"><h2>效果预览</h2><span class="hint">示意用，实际以保存后的前台为准</span></div>' +
-        '<div class="ty-preview" id="ty-preview">' +
-          '<h3 id="ty-preview-h" style="margin:0 0 8px">高品质曲轴制造商</h3>' +
-          '<p id="ty-preview-p" style="margin:0">19 年以上制造经验，50 余款型号覆盖主流汽车品牌。</p>' +
-        '</div></div>' +
-
-      '<div class="card"><div class="card-head"><h2>字体</h2><span class="hint">按语言分别设置，浏览器会自动匹配对应字符</span></div>' +
+      '<div class="card"><div class="card-head"><h2>全局字体与缩放</h2><span class="hint">作为所有文字的底稿，单独区块未设置时使用</span></div>' +
         '<div class="ty-grid">' +
           themeSelect('font_en', '英文字体', FONT_CHOICES.en) +
           themeSelect('font_zh', '中文字体', FONT_CHOICES.zh) +
           themeSelect('font_ar', '阿拉伯语字体', FONT_CHOICES.ar) +
-        '</div></div>' +
-
-      '<div class="card"><div class="card-head"><h2>字号</h2><span class="hint">影响全站所有文字，100% 为当前标准大小</span></div>' +
+        '</div>' +
         '<div class="ty-row">' +
+          '<span style="font-size:12.5px;color:var(--muted);white-space:nowrap">全站字号</span>' +
           '<input type="range" id="ty-scale" min="85" max="125" step="5" value="' + pct + '" style="flex:1">' +
           '<b id="ty-scale-val" style="width:56px;text-align:right">' + pct + '%</b>' +
         '</div></div>' +
 
-      '<div class="card"><div class="card-head"><h2>文字颜色</h2><span class="hint">留空或点「默认」恢复原始配色</span></div>' +
-        '<div class="ty-grid" style="grid-template-columns:repeat(2,1fr)">' +
-          themeColor('heading_color', '标题颜色', '#1a365d', '用于区块标题、产品名称、卡片标题') +
-          themeColor('text_color', '次要文字颜色', '#718096', '用于说明文字、简介、辅助信息') +
-        '</div></div>' +
-
-      '<div class="card"><div class="card-head"><h2>位置与对齐</h2><span class="hint">调整文案在版块中的水平位置</span></div>' +
-        '<div class="ty-grid" style="grid-template-columns:repeat(2,1fr)">' +
-          themeSeg('hero_align', '首屏文案', [['left', '左对齐'], ['center', '居中']]) +
-          themeSeg('section_align', '区块标题', [['center', '居中'], ['left', '左对齐']]) +
-        '</div></div>';
+      '<div class="card"><div class="card-head"><h2>逐区块设置</h2><span class="hint">选择页面后，按前台版块逐处调整</span></div>' +
+        '<div class="ty-tabs">' + tabs + '</div>' +
+        '<div class="ty-slots">' + rows + '</div>' +
+      '</div>';
   }
 
   function saveTheme() {
     if (PREVIEW) { toast('预览模式：未保存'); return; }
-    api('/api/content', {
-      method: 'POST',
-      body: { action: 'save', type: 'settings', slug: 'theme', data: S.themeDraft, label: 'theme' }
-    }).then(function () {
-      toast('样式已保存，约 1 分钟生效', 'ok');
+    var jobs = [
+      api('/api/content', {
+        method: 'POST',
+        body: { action: 'save', type: 'settings', slug: 'theme', data: S.themeDraft, label: 'theme' }
+      })
+    ];
+    if (S.typoDraft) {
+      jobs.push(api('/api/content', {
+        method: 'POST',
+        body: { action: 'save', type: 'settings', slug: 'typography', data: S.typoDraft, label: 'typography' }
+      }));
+    }
+    Promise.all(jobs).then(function () {
+      toast('文字样式已保存，约 1 分钟生效', 'ok');
     }).catch(function (e) { toast('保存失败：' + e.message, 'err'); });
   }
 
   function bindTypography(root) {
     function onChange(e) {
       var el = e.target;
+
+      var slot = el.getAttribute('data-slot');
+      if (slot) {
+        var prop = el.getAttribute('data-prop');
+        var v = el.value;
+        if (prop === 'size') {
+          v = v === '' ? '' : Math.max(8, Math.min(96, parseInt(v, 10) || 0));
+          if (v === '') v = '';
+        }
+        var slots = S.typoDraft.slots;
+        var cfg = slots[slot] || {};
+        if (v === '') delete cfg[prop]; else cfg[prop] = v;
+        if (slotFilled(cfg)) slots[slot] = cfg; else delete slots[slot];
+
+        if (prop === 'font' && v && v !== 'system') loadAdminFont(v);
+        if (prop === 'color') {
+          var twinTxt = root.querySelector('input[type="text"][data-slot="' + slot + '"][data-prop="color"]');
+          var twinCol = root.querySelector('input[type="color"][data-slot="' + slot + '"][data-prop="color"]');
+          if (el.type === 'color' && twinTxt) twinTxt.value = v;
+          if (el.type === 'text' && twinCol && /^#[0-9a-fA-F]{6}$/.test(v)) twinCol.value = v;
+        }
+        var demo = root.querySelector('[data-demo="' + slot + '"]');
+        if (demo) demo.setAttribute('style', slotStyle(cfg));
+        var box = el.closest('.ty-slot');
+        var badge = box ? box.querySelector('.ty-slot-head .badge') : null;
+        if (badge) {
+          badge.textContent = slotFilled(cfg) ? '已自定义' : '默认';
+          badge.classList.toggle('on', slotFilled(cfg));
+        }
+        return;
+      }
+
       var key = el.getAttribute('data-theme');
       if (!key) return;
       if (key === 'scale') return;
@@ -2305,6 +2514,23 @@
     });
 
     root.addEventListener('click', function (e) {
+      var tab = e.target.closest('[data-group]');
+      if (tab) {
+        var gk = tab.getAttribute('data-group');
+        if (gk === S.typoGroup) return;
+        S.typoGroup = gk;
+        renderView('typography');
+        return;
+      }
+
+      var slotReset = e.target.closest('[data-slot-reset]');
+      if (slotReset) {
+        var sk = slotReset.getAttribute('data-slot-reset');
+        if (S.typoDraft.slots) delete S.typoDraft.slots[sk];
+        renderView('typography');
+        return;
+      }
+
       var seg = e.target.closest('[data-align-key]');
       if (seg) {
         var key = seg.getAttribute('data-align-key');
