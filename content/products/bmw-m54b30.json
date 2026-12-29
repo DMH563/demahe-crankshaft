@@ -6,8 +6,6 @@
   "engine": "3.0L",
   "fits": "BMW 3 Series, 5 Series, X3, X5, Z4",
   "category": "Crankshaft",
-  "featured": false,
-  "image": "images/crankshaft-2.jpg",
   "material": "Cast Iron",
   "process": "CNC Machining",
   "surface": "Nitriding",
@@ -15,12 +13,15 @@
   "description": "Reliable crankshaft for BMW M54 engine series. Proven design with excellent durability.",
   "seo_title": "M54 Crankshaft - BMW Crankshaft | Demahe",
   "seo_description": "Reliable crankshaft for BMW M54 engine series. Proven design with excellent durability.",
-  "date": "2025-01-11T00:00:00.000Z",
-  "published": true,
+  "image": "images/crankshaft-2.jpg",
   "name_zh": "M54 曲轴",
   "excerpt_zh": "适用于宝马 M54 系列发动机的可靠曲轴，设计成熟、耐久性出色。",
   "description_zh": "适用于宝马 M54 系列发动机的可靠曲轴，设计成熟、耐久性出色。",
   "name_ar": "عمود مرفق M54",
   "excerpt_ar": "عمود مرفق موثوق لمحركات BMW M54، بتصميم مجرّب ومتانة ممتازة.",
-  "description_ar": "عمود مرفق موثوق لمحركات BMW M54، بتصميم مجرّب ومتانة ممتازة."
+  "description_ar": "عمود مرفق موثوق لمحركات BMW M54، بتصميم مجرّب ومتانة ممتازة.",
+  "published": false,
+  "featured": false,
+  "gallery": [],
+  "date": "2025-01-11T00:00:00.000Z"
 }
