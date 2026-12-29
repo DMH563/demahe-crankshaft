@@ -363,6 +363,42 @@ table.grid .num { font-variant-numeric: tabular-nums; }
 .imgf .up input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .imgf .uploading { font-size: 12px; color: var(--brand-2); }
 
+/* 图片管理 */
+.media-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.media {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+}
+.media-thumb {
+  width: 108px; height: 66px; flex: 0 0 108px; border-radius: 8px;
+  border: 1px solid var(--line); background: #eef2f7 center/cover no-repeat;
+  display: flex; align-items: center; justify-content: center;
+  color: #b6c3d1; font-size: 11px;
+}
+.media-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.media-info b { font-size: 13px; color: #23364b; }
+.media-info span { font-size: 12px; color: var(--muted); }
+.media-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+.media-prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; }
+.media-prod { border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: #fff; }
+.media-prod .ph {
+  height: 72px; border-radius: 8px; background: #eef2f7 center/cover no-repeat;
+  border: 1px solid var(--line-2); margin-bottom: 7px;
+}
+.media-prod b {
+  display: block; font-size: 12px; color: #23364b; margin-bottom: 6px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.media-prod .btn { width: 100%; justify-content: center; }
+@media (max-width: 1100px) {
+  .media-list { grid-template-columns: 1fr; }
+  .media-prod-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 700px) {
+  .media { flex-wrap: wrap; }
+  .media-prod-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* 列表编辑器 */
 .list-editor { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .list-item { border-bottom: 1px solid var(--line-2); background: #fff; }

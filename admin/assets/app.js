@@ -1995,12 +1995,224 @@
   }
 
   /* ================= 路由 ================= */
+  /* ================= 图片管理 ================= */
+  var IMG_BG_SLOTS = [
+    { k: 'hero_bg', label: '首页首屏背景', note: '首页顶部 Hero 大图，建议 1920×900' },
+    { k: 'banner_products', label: '产品页横幅背景', note: '产品中心页顶部横幅' },
+    { k: 'banner_about', label: '关于页横幅背景', note: '关于我们页顶部横幅' },
+    { k: 'banner_contact', label: '联系页横幅背景', note: '联系我们页顶部横幅' },
+    { k: 'cta_bg', label: '底部转化区背景', note: '全站底部「获取报价」区块' }
+  ];
+
+  var IMG_PHOTO_SLOTS = [
+    { slug: 'home', path: 'hero.image', label: '首页 · 首屏产品图', note: '首屏右侧曲轴图' },
+    { slug: 'home', path: 'about.image', label: '首页 · 公司简介配图', note: '首页中段工厂图' },
+    { slug: 'about', path: 'overview.image', label: '关于页 · 公司概况配图', note: '' },
+    { slug: 'about', path: 'core.image', label: '关于页 · 核心业务配图', note: '' }
+  ];
+
+  var imgQuery = '';
+
+  function ensureImages() {
+    if (S.data.images) return Promise.resolve(S.data.images);
+    return rawJSON('content/settings/images.json').then(function (d) {
+      S.data.images = d || {};
+      return S.data.images;
+    });
+  }
+
+  function uploadImageFile(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        if (PREVIEW) { resolve(String(reader.result)); return; }
+        api('/api/content', {
+          method: 'POST',
+          body: { action: 'upload', filename: file.name, content: String(reader.result) }
+        }).then(function (r) { resolve(r.path); }).catch(reject);
+      };
+      reader.onerror = function () { reject(new Error('读取图片失败')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function saveImagesFile(patch) {
+    S.data.images = Object.assign({}, S.data.images || {}, patch);
+    if (PREVIEW) { toast('预览模式：未保存'); renderView('images'); return Promise.resolve(); }
+    return api('/api/content', {
+      method: 'POST',
+      body: { action: 'save', type: 'settings', slug: 'images', data: S.data.images, label: 'images' }
+    }).then(function () {
+      toast('背景图已保存，约 1 分钟生效', 'ok');
+      renderView('images');
+    }).catch(function (e) { toast('保存失败：' + e.message, 'err'); });
+  }
+
+  function savePageImage(slug, path, src) {
+    var jobs = ['en', 'zh', 'ar'].map(function (lang) {
+      var data = S.data.pagesI18n[slug + '.' + lang];
+      if (!data) return Promise.resolve();
+      setPath(data, path, src);
+      if (PREVIEW) return Promise.resolve();
+      return api('/api/content', {
+        method: 'POST',
+        body: { action: 'save', type: 'page', slug: slug, lang: lang, data: data, label: slug }
+      });
+    });
+    return Promise.all(jobs).then(function () {
+      toast('已保存，三种语言同步更新', 'ok');
+      renderView('images');
+    }).catch(function (e) { toast('保存失败：' + e.message, 'err'); });
+  }
+
+  function saveLogoImage(src) {
+    S.data.settings = S.data.settings || {};
+    S.data.settings.logo = src;
+    if (S.settingsDraft) S.settingsDraft.logo = src;
+    if (PREVIEW) { toast('预览模式：未保存'); renderView('images'); return Promise.resolve(); }
+    return api('/api/content', {
+      method: 'POST',
+      body: { action: 'save', type: 'settings', slug: 'global', data: S.data.settings, label: 'global' }
+    }).then(function () {
+      toast('Logo 已保存，约 1 分钟生效', 'ok');
+      renderView('images');
+    }).catch(function (e) { toast('保存失败：' + e.message, 'err'); });
+  }
+
+  function saveProductImage(p, src) {
+    p.image = src;
+    if (PREVIEW) { toast('预览模式：未保存'); renderView('images'); return Promise.resolve(); }
+    return api('/api/content', {
+      method: 'POST',
+      body: { action: 'save', type: 'product', slug: p.slug, data: productPayload(p), label: p.name }
+    }).then(function () {
+      toast('产品图已更新', 'ok');
+      renderView('images');
+    }).catch(function (e) { toast('保存失败：' + e.message, 'err'); });
+  }
+
+  function applyMedia(target, src) {
+    if (!target) return Promise.resolve();
+    if (target.indexOf('bg:') === 0) {
+      var patch = {};
+      patch[target.slice(3)] = src;
+      return saveImagesFile(patch);
+    }
+    if (target.indexOf('photo:') === 0) {
+      var rest = target.slice(6);
+      var i = rest.indexOf(':');
+      return savePageImage(rest.slice(0, i), rest.slice(i + 1), src);
+    }
+    if (target === 'logo') return saveLogoImage(src);
+    if (target.indexOf('product:') === 0) {
+      var slug = target.slice(8);
+      var p = (S.data.products || []).filter(function (x) { return x.slug === slug; })[0];
+      if (p) return saveProductImage(p, src);
+    }
+    return Promise.resolve();
+  }
+
+  function mediaTile(opts) {
+    var src = imgSrc(opts.src);
+    return '<div class="media">' +
+      '<div class="media-thumb"' + (src ? ' style="background-image:url(\'' + esc(src) + '\')"' : '') + '>' + (src ? '' : '未设置') + '</div>' +
+      '<div class="media-info"><b>' + esc(opts.label) + '</b>' + (opts.note ? '<span>' + esc(opts.note) + '</span>' : '') + '</div>' +
+      '<div class="media-actions">' +
+        '<label class="btn sm up">更换<input type="file" accept="image/*" data-media="' + esc(opts.target) + '"></label>' +
+        (src ? '<button class="btn sm ghost" data-media-clear="' + esc(opts.target) + '">恢复默认</button>' : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  function prodGridHTML() {
+    var q = imgQuery.toLowerCase();
+    var list = (S.data.products || []).filter(function (p) {
+      if (!q) return true;
+      return (String(p.name) + ' ' + String(p.brand) + ' ' + String(p.model)).toLowerCase().indexOf(q) >= 0;
+    });
+    if (!list.length) return '<div class="empty">没有匹配的产品</div>';
+    return '<div class="media-prod-grid">' + list.map(function (p) {
+      var src = imgSrc(p.image);
+      return '<div class="media-prod">' +
+        '<div class="ph"' + (src ? ' style="background-image:url(\'' + esc(src) + '\')"' : '') + '></div>' +
+        '<b title="' + esc(p.name) + '">' + esc(p.name) + '</b>' +
+        '<label class="btn sm up">换图<input type="file" accept="image/*" data-media="product:' + esc(p.slug) + '"></label>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function imagesView() {
+    if (!S.data.images) {
+      ensureImages().then(function () { if (S.view === 'images') renderView('images'); });
+      return '<div class="loading"><div class="spinner"></div>正在读取图片配置…</div>';
+    }
+    var imgs = S.data.images || {};
+    var logo = (S.data.settings && S.data.settings.logo) || '';
+    var photos = S.data.pagesI18n || {};
+
+    var bgTiles = IMG_BG_SLOTS.map(function (s) {
+      return mediaTile({ src: imgs[s.k], label: s.label, note: s.note, target: 'bg:' + s.k });
+    }).join('');
+
+    var photoTiles = IMG_PHOTO_SLOTS.map(function (s) {
+      var page = photos[s.slug + '.en'] || {};
+      return mediaTile({ src: getPath(page, s.path), label: s.label, note: s.note, target: 'photo:' + s.slug + ':' + s.path });
+    }).join('');
+
+    return '' +
+      '<div class="page-head"><div><h1>🖼️ 图片管理 <span class="en">Media</span></h1>' +
+        '<div class="desc">集中替换前台所有照片与背景图。背景图和页面配图对三种语言同时生效，保存后约 1 分钟上线。</div></div></div>' +
+
+      '<div class="card"><div class="card-head"><h2>背景图</h2><span class="hint">已自动叠加深色蒙层，保证文字清晰</span></div>' +
+        '<div class="media-list" style="padding:14px">' + bgTiles + '</div></div>' +
+
+      '<div class="card"><div class="card-head"><h2>页面配图</h2><span class="hint">英文 / 中文 / 阿语站同步替换</span></div>' +
+        '<div class="media-list" style="padding:14px">' + photoTiles + '</div></div>' +
+
+      '<div class="card"><div class="card-head"><h2>站点标识</h2><span class="hint">建议透明底 PNG，高度不低于 80px</span></div>' +
+        '<div class="media-list" style="padding:14px">' + mediaTile({ src: logo, label: '网站 Logo', note: '显示在页头左侧与页脚', target: 'logo' }) + '</div></div>' +
+
+      '<div class="card"><div class="card-head"><h2>产品图片</h2><span class="hint">共 ' + (S.data.products || []).length + ' 款，建议 800×800 正方形</span>' +
+        '<div class="spacer"></div>' +
+        '<div class="search"><span class="mag">🔍</span><input id="img-search" placeholder="搜索产品 / 品牌" value="' + esc(imgQuery) + '"></div>' +
+      '</div><div id="img-prod-grid">' + prodGridHTML() + '</div></div>';
+  }
+
+  function bindImages(root) {
+    var search = $('#img-search', root);
+    if (search) search.oninput = function () {
+      imgQuery = search.value.trim();
+      var grid = $('#img-prod-grid', root);
+      if (grid) grid.innerHTML = prodGridHTML();
+    };
+
+    root.addEventListener('change', function (e) {
+      var input = e.target;
+      if (!input || input.tagName !== 'INPUT' || !input.getAttribute('data-media')) return;
+      var file = input.files && input.files[0];
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { toast('请选择图片文件', 'err'); return; }
+      if (file.size > 5 * 1024 * 1024) { toast('图片不能超过 5MB', 'err'); input.value = ''; return; }
+      var target = input.getAttribute('data-media');
+      toast('上传中…');
+      uploadImageFile(file).then(function (src) { return applyMedia(target, src); })
+        .catch(function (err) { toast('上传失败：' + err.message, 'err'); });
+    });
+
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-media-clear]');
+      if (!btn) return;
+      applyMedia(btn.getAttribute('data-media-clear'), '');
+    });
+  }
+
   var VIEW_META = {
     inquiries: { title: '询盘管理', render: inquiriesView, bind: bindInquiries },
     hot: { title: '爆款产品', render: hotView, bind: bindHot },
     products: { title: '产品管理', render: productsView, bind: bindProducts },
     brands: { title: '品牌管理', render: brandsView, bind: bindBrands },
     pages: { title: '页面管理', render: pagesView, bind: bindPages },
+    images: { title: '图片管理', render: imagesView, bind: bindImages },
     settings: { title: '全局设置', render: settingsView, bind: bindSettings }
   };
 

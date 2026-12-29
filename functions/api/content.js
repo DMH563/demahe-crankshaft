@@ -70,7 +70,11 @@ function resolvePath(type, slug, lang) {
     if (!PAGE_SLUGS.includes(slug)) return null;
     return `content/pages/${slug}${l === 'en' ? '' : '.' + l}.json`;
   }
-  if (type === 'settings') return 'content/settings/global.json';
+  if (type === 'settings') {
+    const s = String(slug || 'global');
+    if (!/^[a-z0-9-]{2,30}$/.test(s)) return null;
+    return `content/settings/${s}.json`;
+  }
   return null;
 }
 

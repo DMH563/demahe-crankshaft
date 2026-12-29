@@ -176,9 +176,36 @@ async function loadSiteSettings() {
     }
 }
 
+async function applyThemeImages() {
+    try {
+        const r = await fetch('/content/settings/images.json', { cache: 'no-cache' });
+        if (!r.ok) return;
+        const imgs = await r.json();
+        const paint = (sel, url) => {
+            if (!url) return;
+            const el = document.querySelector(sel);
+            if (!el) return;
+            const src = window.asset ? window.asset(url) : url;
+            el.style.backgroundImage = 'linear-gradient(rgba(10,24,44,.72), rgba(10,24,44,.72)), url("' + src + '")';
+            el.style.backgroundSize = 'cover';
+            el.style.backgroundPosition = 'center';
+            el.style.backgroundRepeat = 'no-repeat';
+        };
+        const page = document.body.dataset.page || 'home';
+        if (page === 'home') paint('.hero', imgs.hero_bg);
+        if (page === 'products') paint('.page-banner', imgs.banner_products);
+        if (page === 'about') paint('.page-banner', imgs.banner_about);
+        if (page === 'contact') paint('.page-banner', imgs.banner_contact);
+        paint('.cta', imgs.cta_bg);
+    } catch (e) {
+        // 背景图为可选配置，读取失败时保持默认渐变
+    }
+}
+
 async function loadComponents() {
     const settings = await loadSiteSettings();
     if (window.setI18nOverride) window.setI18nOverride(settings.i18n || {});
+    applyThemeImages();
     const contact = settings.contact || {};
     const email = contact.email || 'demahe.henan@gmail.com';
     const phone = contact.phone || '+86 189 3785 1777';
