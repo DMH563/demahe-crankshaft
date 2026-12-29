@@ -5,8 +5,8 @@ backend:
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
-site_url: https://demahe-crankshaft.netlify.app
-display_url: https://demahe-crankshaft.netlify.app
+site_url: https://spiffy-banoffee-7d1fe5.netlify.app
+display_url: https://spiffy-banoffee-7d1fe5.netlify.app
 logo_url: /images/logo.png
 
 collections:
