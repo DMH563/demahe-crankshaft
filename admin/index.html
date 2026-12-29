@@ -5,12 +5,113 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Content Manager | Demahe Admin</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f5f7fa;
+            color: #333;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        .loading h2 {
+            color: #1a5276;
+            margin-bottom: 10px;
+        }
+        .loading p {
+            color: #666;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e0e0e0;
+            border-top: 4px solid #e74c3c;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
 </head>
 <body>
-    <!-- Include the Netlify Identity widget for authentication -->
+    <div class="loading" id="loading">
+        <h2>Demahe CMS Admin</h2>
+        <div class="spinner"></div>
+        <p>Loading admin panel...</p>
+    </div>
+
+    <!-- Netlify Identity Widget -->
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     
-    <!-- Include the Netlify CMS -->
-    <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
+    <!-- Initialize Identity with correct endpoint -->
+    <script>
+        if (window.netlifyIdentity) {
+            window.netlifyIdentity.on('init', function(user) {
+                console.log('Identity initialized, user:', user ? user.email : 'not logged in');
+            });
+        }
+        
+        // Handle invite links - open modal automatically
+        if (window.location.hash && window.location.hash.indexOf('invite_token') > -1) {
+            if (window.netlifyIdentity) {
+                window.netlifyIdentity.open('signup');
+            }
+        }
+        
+        // Handle password recovery links
+        if (window.location.hash && window.location.hash.indexOf('recovery_token') > -1) {
+            if (window.netlifyIdentity) {
+                window.netlifyIdentity.open();
+            }
+        }
+        
+        // On login, redirect to admin
+        if (window.netlifyIdentity) {
+            window.netlifyIdentity.on('login', function(user) {
+                window.location.href = '/admin/';
+            });
+            window.netlifyIdentity.on('logout', function() {
+                window.location.href = '/admin/';
+            });
+        }
+    </script>
+    
+    <!-- Netlify CMS from jsDelivr (more reliable than unpkg in China) -->
+    <script src="https://cdn.jsdelivr.net/npm/netlify-cms@2.10.192/dist/netlify-cms.min.js"></script>
+    
+    <!-- Fallback: if jsDelivr fails, try another CDN -->
+    <script>
+        setTimeout(function() {
+            if (typeof CMS === 'undefined') {
+                console.log('jsDelivr failed, trying cdnjs...');
+                var script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/netlify-cms/2.10.192/netlify-cms.min.js';
+                document.head.appendChild(script);
+                
+                script.onload = function() {
+                    console.log('CMS loaded from cdnjs');
+                    document.getElementById('loading').style.display = 'none';
+                };
+                
+                script.onerror = function() {
+                    console.log('cdnjs also failed');
+                    document.getElementById('loading').innerHTML = 
+                        '<h2>Loading Failed</h2><p>Please check your internet connection and refresh the page.</p>';
+                };
+            } else {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }, 5000);
+    </script>
 </body>
 </html>
