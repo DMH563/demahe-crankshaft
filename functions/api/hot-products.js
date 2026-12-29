@@ -1,5 +1,3 @@
-import { getStore } from '@netlify/blobs';
-
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -26,16 +24,28 @@ function trendOf(daily) {
   return Math.round(((recent - previous) / previous) * 100);
 }
 
-export default async (req) => {
-  const url = new URL(req.url);
+async function listAllKeys(store, prefix) {
+  const keys = [];
+  let cursor;
+  for (let page = 0; page < 20; page++) {
+    const listed = await store.list({ prefix, cursor, limit: 1000 });
+    (listed.keys || []).forEach((k) => keys.push(k.name));
+    if (listed.list_complete !== false || !listed.cursor) break;
+    cursor = listed.cursor;
+  }
+  return keys;
+}
+
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url);
   const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '6', 10) || 6, 1), 50);
 
-  const store = getStore('hot-products');
+  const store = env.HOT_STATS;
+  if (!store) return json({ updated: new Date().toISOString(), total: 0, items: [] });
 
   let keys = [];
   try {
-    const listed = await store.list({ prefix: 'stats/' });
-    keys = (listed.blobs || []).map((b) => b.key);
+    keys = await listAllKeys(store, 'stats/');
   } catch (e) {
     return json({ updated: new Date().toISOString(), total: 0, items: [] });
   }
@@ -81,6 +91,4 @@ export default async (req) => {
     total: items.length,
     items: items.slice(0, limit)
   });
-};
-
-export const config = { path: '/api/hot-products' };
+}

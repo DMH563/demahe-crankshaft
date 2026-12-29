@@ -1,12 +1,15 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: DMH563/demahe-crankshaft
   branch: main
+  base_url: https://demahe-crankshaft.pages.dev
+  auth_endpoint: api/auth
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
-site_url: https://spiffy-banoffee-7d1fe5.netlify.app
-display_url: https://spiffy-banoffee-7d1fe5.netlify.app
+site_url: https://demahe-crankshaft.pages.dev
+display_url: https://demahe-crankshaft.pages.dev
 logo_url: /images/logo.png
 
 collections:

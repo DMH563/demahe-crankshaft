@@ -1,5 +1,3 @@
-import { getStore } from '@netlify/blobs';
-
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -15,12 +13,13 @@ function trimDaily(daily) {
   });
 }
 
-export default async (req) => {
-  if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+export async function onRequestPost({ request, env }) {
+  const store = env.HOT_STATS;
+  if (!store) return json({ error: 'KV binding HOT_STATS is not configured' }, 500);
 
   let body;
   try {
-    body = await req.json();
+    body = await request.json();
   } catch (e) {
     return json({ error: 'Invalid JSON' }, 400);
   }
@@ -29,7 +28,6 @@ export default async (req) => {
   if (!slug) return json({ error: 'Missing product slug' }, 400);
 
   const type = body.type === 'quote' ? 'quotes' : 'views';
-  const store = getStore('hot-products');
   const key = `stats/${slug}`;
 
   let stats = null;
@@ -54,9 +52,7 @@ export default async (req) => {
 
   trimDaily(stats.daily);
 
-  await store.setJSON(key, stats);
+  await store.put(key, JSON.stringify(stats));
 
   return json({ ok: true });
-};
-
-export const config = { path: '/api/track' };
+}

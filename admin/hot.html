@@ -114,7 +114,7 @@
         <div class="note">
             <strong>全自动统计，无需手动录入。</strong>
             热度分 = 浏览 35% + 询价 65%（按全站最高值归一化），每次访问实时计算；
-            等级：≥85 超级爆款，≥60 爆款，≥30 潜力款。数据存储于 Netlify Blobs，不随站点重新部署而丢失。
+            等级：≥85 超级爆款，≥60 爆款，≥30 潜力款。数据存储于 Cloudflare KV，不随站点重新部署而丢失。
         </div>
 
         <div class="stats">
@@ -203,7 +203,7 @@
                 .catch(() => {
                     document.getElementById('table-wrap').innerHTML =
                         '<div class="empty"><strong>数据接口暂不可用</strong>' +
-                        '爆款统计接口需要部署到 Netlify 后才会生效（本地预览不支持）。<br>' +
+                        '爆款统计接口需要部署到 Cloudflare Pages 后才会生效（本地预览不支持）。<br>' +
                         '部署后刷新此页即可看到自动统计结果。</div>';
                     document.getElementById('count-label').textContent = '接口未连接';
                 });

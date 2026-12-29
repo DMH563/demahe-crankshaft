@@ -152,8 +152,7 @@ function initContactForm() {
     
     if (form) {
         form.addEventListener('submit', function(e) {
-            // Netlify forms handle submission automatically
-            // This is just for visual feedback
+            // Native POST to /api/contact, this is just visual feedback
             const submitBtn = form.querySelector('button[type="submit"]');
             if (submitBtn) {
                 submitBtn.disabled = true;

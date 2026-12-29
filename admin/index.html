@@ -3,172 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Content Manager | Demahe Admin</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        html, body { margin: 0; padding: 0; height: 100%; }
+        #boot {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
-            margin: 0;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: #f5f7fa;
-            color: #333;
-        }
-        .loading {
-            text-align: center;
-            padding: 40px;
-        }
-        .loading h2 {
-            color: #1a5276;
-            margin-bottom: 10px;
-        }
-        .loading p {
             color: #666;
         }
-        .spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid #e0e0e0;
-            border-top: 4px solid #e74c3c;
+        #boot h1 { font-size: 16px; font-weight: 600; color: #1a5276; margin: 0 0 16px; }
+        #boot .spinner {
+            width: 32px; height: 32px;
+            border: 3px solid #e0e0e0;
+            border-top-color: #e74c3c;
             border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
+            animation: spin .8s linear infinite;
         }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .login-help {
-            margin-top: 20px;
-            padding: 15px;
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            max-width: 400px;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        .login-help h3 {
-            margin: 0 0 10px 0;
-            color: #1a5276;
-        }
-        .login-help code {
-            background: #f0f0f0;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-size: 13px;
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
-    <div class="loading" id="loading">
-        <h2>Demahe CMS Admin</h2>
+    <div id="boot">
+        <h1>Demahe Content Manager</h1>
         <div class="spinner"></div>
-        <p>Loading admin panel...</p>
-        <div class="login-help" id="help" style="display:none;">
-            <h3>Login Info</h3>
-            <p>Email: <code>admin@demahe.com</code></p>
-            <p>Password: <code>Dmh131458.</code></p>
-            <p style="color:#999;font-size:12px;">If login popup doesn't appear, please refresh the page.</p>
-        </div>
     </div>
 
-    <!-- Netlify Identity Widget -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    
-    <!-- Initialize Identity with explicit API URL -->
     <script>
-        // Get the identity endpoint from current domain
-        var identityUrl = window.location.origin + '/.netlify/identity';
-        
-        if (window.netlifyIdentity) {
-            window.netlifyIdentity.init({
-                APIUrl: identityUrl,
-                namePlaceholder: "Your Name",
-                locale: "en"
-            });
-            
-            window.netlifyIdentity.on('init', function(user) {
-                console.log('Identity initialized');
-                if (!user) {
-                    // Auto-open login modal
-                    setTimeout(function() {
-                        window.netlifyIdentity.open('login');
-                        document.getElementById('help').style.display = 'block';
-                    }, 500);
+        (function () {
+            var boot = document.getElementById('boot');
+            var timer = setInterval(function () {
+                if (document.querySelector('#nc-root')) {
+                    if (boot && boot.parentNode) boot.parentNode.removeChild(boot);
+                    clearInterval(timer);
                 }
-            });
-            
-            window.netlifyIdentity.on('login', function(user) {
-                console.log('Logged in:', user.email);
-                window.location.reload();
-            });
-            
-            window.netlifyIdentity.on('logout', function() {
-                console.log('Logged out');
-                window.location.reload();
-            });
-            
-            window.netlifyIdentity.on('error', function(err) {
-                console.error('Identity error:', err);
-            });
-        }
-        
-        // Handle invite links
-        if (window.location.hash && window.location.hash.indexOf('invite_token') > -1) {
-            if (window.netlifyIdentity) {
-                window.netlifyIdentity.on('init', function() {
-                    window.netlifyIdentity.open('signup');
-                });
+            }, 100);
+            setTimeout(function () { clearInterval(timer); }, 20000);
+        })();
+
+        (function () {
+            var loaded = false;
+            function fallback() {
+                if (loaded || typeof window.CMS !== 'undefined') return;
+                var s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/decap-cms@^3.8.3/dist/decap-cms.js';
+                s.onload = function () { loaded = true; };
+                document.head.appendChild(s);
             }
-        }
-        
-        // Handle password recovery links
-        if (window.location.hash && window.location.hash.indexOf('recovery_token') > -1) {
-            if (window.netlifyIdentity) {
-                window.netlifyIdentity.on('init', function() {
-                    window.netlifyIdentity.open();
-                });
-            }
-        }
+            setTimeout(fallback, 4000);
+        })();
     </script>
-    
-    <!-- Netlify CMS from jsDelivr (more reliable) -->
-    <script src="https://cdn.jsdelivr.net/npm/netlify-cms@2.10.192/dist/netlify-cms.min.js"></script>
-    
-    <!-- Fallback: try cdnjs -->
-    <script>
-        setTimeout(function() {
-            if (typeof CMS === 'undefined') {
-                console.log('jsDelivr failed, trying cdnjs...');
-                var script = document.createElement('script');
-                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/netlify-cms/2.10.192/netlify-cms.min.js';
-                document.head.appendChild(script);
-                
-                script.onload = function() {
-                    console.log('CMS loaded from cdnjs');
-                    checkLogin();
-                };
-            } else {
-                checkLogin();
-            }
-        }, 3000);
-        
-        function checkLogin() {
-            document.getElementById('loading').style.display = 'none';
-            if (window.netlifyIdentity && window.netlifyIdentity.currentUser()) {
-                // Already logged in, CMS should show
-            } else {
-                // Not logged in, show login modal
-                if (window.netlifyIdentity) {
-                    window.netlifyIdentity.open('login');
-                    document.getElementById('help').style.display = 'block';
-                }
-            }
-        }
-    </script>
+    <script src="https://unpkg.com/decap-cms@^3.8.3/dist/decap-cms.js"></script>
 </body>
 </html>

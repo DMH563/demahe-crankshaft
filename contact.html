@@ -13,20 +13,6 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Netlify Identity Widget (for invite/password links) -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <script>
-        if (window.netlifyIdentity) {
-            window.netlifyIdentity.on("init", function(user) {
-                if (!user) {
-                    window.netlifyIdentity.on("login", function() {
-                        document.location.href = "/admin/";
-                    });
-                }
-            });
-        }
-    </script>
-    
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,8 +109,7 @@
                         <p>We've received your message and will get back to you within 24 hours.</p>
                     </div>
                     
-                    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-                        <input type="hidden" name="form-name" value="contact">
+                    <form name="contact" method="POST" action="/api/contact">
                         <p class="hidden" style="display:none;">
                             <label>Don't fill this out: <input name="bot-field"></label>
                         </p>
@@ -273,14 +258,12 @@
                 }
             }
             
-            // Form success handling for Netlify
+            // Show success state after redirect from /api/contact
             const form = document.querySelector('.contact-form form');
             const successMsg = document.querySelector('.form-success');
             
             if (form && successMsg) {
-                // Check URL for success
-                if (window.location.search.includes('success=true') || 
-                    document.referrer.includes('netlify')) {
+                if (window.location.search.includes('success=true')) {
                     successMsg.classList.add('active');
                     form.style.display = 'none';
                 }
