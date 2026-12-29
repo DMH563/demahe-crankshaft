@@ -1006,14 +1006,18 @@
     var t = d.totals || {};
     var conv = t.conversion || 0;
     var delta = t.conversionDelta || 0;
+    var internal = false;
+    try { internal = localStorage.getItem('demahe_internal') === '1'; } catch (e) {}
 
     return '' +
       '<div class="page-head">' +
         '<div><h1>🔥 爆款产品 <span class="en">Hot Products</span></h1>' +
-        '<div class="desc">全部数据由前台浏览与询价点击自动统计生成，无需人工维护。热度分 = 浏览 35% + 询价 65%。</div></div>' +
+        '<div class="desc">全部数据由前台浏览与询价点击自动统计生成，无需人工维护。热度分 = 浏览 35% + 询价 65%。' +
+          (internal ? ' 本设备已标记为内部访问，你的浏览与点击不计入统计。' : '') + '</div></div>' +
         '<div class="head-actions">' +
           '<button class="btn" id="hot-refresh">刷新数据</button>' +
           '<button class="btn" id="hot-export">导出 CSV</button>' +
+          '<button class="btn danger" id="hot-reset">重置统计</button>' +
         '</div>' +
       '</div>' +
       '<div class="stats">' +
@@ -1146,6 +1150,19 @@
         items.map(function (it, i) {
           return [i + 1, it.name, it.brand, it.heat, it.views, it.quotes, (it.conversion || 0) + '%', it.level];
         }));
+    };
+    var reset = $('#hot-reset', root);
+    if (reset) reset.onclick = function () {
+      if (!confirm('确定清空全部浏览与询价点击统计？清空后无法恢复，仅用于删除测试数据。')) return;
+      reset.disabled = true;
+      api('/api/hot-products', { method: 'POST', body: { action: 'reset' } }).then(function (r) {
+        toast('已清空 ' + (r.removed || 0) + ' 个产品的统计数据');
+        S.hot = null;
+        renderView('hot');
+      }).catch(function (e) {
+        reset.disabled = false;
+        toast('重置失败：' + e.message);
+      });
     };
     var range = $('#hot-range', root);
     if (range) range.onclick = function (e) {
@@ -2052,6 +2069,7 @@
         if (!payload || !payload.token) return;
         S.token = payload.token;
         localStorage.setItem(TOKEN_KEY, payload.token);
+        try { localStorage.setItem('demahe_internal', '1'); } catch (e) {}
         window.removeEventListener('message', onMessage);
         try { popup.close(); } catch (err) {}
         start();

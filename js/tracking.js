@@ -5,9 +5,29 @@
 
 (function () {
     const ENDPOINT = '/api/track';
+    const INTERNAL_KEY = 'demahe_internal';
+
+    // 内部设备（自己/同事）不计入统计：登录过后台，或访问过一次 ?internal=1
+    function isInternal() {
+        try {
+            const flag = new URLSearchParams(location.search).get('internal');
+            if (flag === '1') {
+                localStorage.setItem(INTERNAL_KEY, '1');
+                return true;
+            }
+            if (flag === '0') {
+                localStorage.removeItem(INTERNAL_KEY);
+                return false;
+            }
+            return localStorage.getItem(INTERNAL_KEY) === '1';
+        } catch (e) {
+            return false;
+        }
+    }
 
     function send(type, product) {
         if (!product || !product.slug) return;
+        if (isInternal()) return;
         const payload = JSON.stringify({
             type: type,
             slug: product.slug,

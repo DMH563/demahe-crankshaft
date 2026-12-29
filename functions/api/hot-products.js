@@ -4,6 +4,28 @@ const json = (body, status = 200) =>
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
   });
 
+const REPO = 'DMH563/demahe-crankshaft';
+
+async function isAdmin(request) {
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.replace(/^Bearer\s+/i, '').trim();
+  if (!token) return false;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'demahe-admin'
+      }
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    return !!(data.permissions && data.permissions.push);
+  } catch (e) {
+    return false;
+  }
+}
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const dayKey = (offsetDays) => new Date(Date.now() - offsetDays * DAY_MS).toISOString().slice(0, 10);
@@ -46,6 +68,35 @@ const lastMonthStartMs = () => {
   const d = new Date();
   return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1);
 };
+
+export async function onRequestPost({ request, env }) {
+  if (!(await isAdmin(request))) return json({ error: 'unauthorized' }, 401);
+
+  const store = env.HOT_STATS;
+  if (!store) return json({ error: 'KV not configured' }, 500);
+
+  let body = {};
+  try {
+    body = await request.json();
+  } catch (e) {
+    body = {};
+  }
+
+  if (String(body.action || '') !== 'reset') return json({ error: 'Unknown action' }, 400);
+
+  let keys = [];
+  try {
+    keys = await listAllKeys(store, 'stats/');
+  } catch (e) {
+    return json({ error: 'KV read failed' }, 500);
+  }
+
+  for (const key of keys) {
+    await store.delete(key);
+  }
+
+  return json({ ok: true, removed: keys.length });
+}
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
