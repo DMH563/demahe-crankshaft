@@ -76,14 +76,29 @@
         }
     };
 
+    function pick(ov, key) {
+        if (!ov) return undefined;
+        return key.split('.').reduce(function (o, k) {
+            return (o && typeof o === 'object') ? o[k] : undefined;
+        }, ov);
+    }
+
+    // 后台「全局设置 → 界面文案」写入的覆盖值，按语言覆盖默认词典
+    var OVERRIDE = {};
+
     function t(key, vars) {
-        let s = (DICT[LANG] && DICT[LANG][key]) || key;
+        let s = pick(OVERRIDE[LANG], key) || (DICT[LANG] && DICT[LANG][key]) || key;
         if (vars) {
             Object.keys(vars).forEach((k) => {
                 s = s.split('{' + k + '}').join(vars[k] == null ? '' : vars[k]);
             });
         }
         return s;
+    }
+
+    function setI18nOverride(data) {
+        if (!data || typeof data !== 'object') return;
+        OVERRIDE = data;
     }
 
     // 相对资源路径转根路径，保证 /zh/ /ar/ 子目录下图片和接口正常
@@ -122,6 +137,7 @@
     window.DEMAHE_LANG = LANG;
     window.DEMAHE_RTL = RTL;
     window.t = t;
+    window.setI18nOverride = setI18nOverride;
     window.asset = asset;
     window.localizeProduct = product;
     window.DEMAHE_SWITCH = switchLinks();

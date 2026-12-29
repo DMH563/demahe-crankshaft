@@ -739,6 +739,25 @@
     ] }
   ];
 
+  var UI_TEXT_LANGS = [
+    { code: 'en', label: 'English' },
+    { code: 'zh', label: '中文' },
+    { code: 'ar', label: 'العربية' }
+  ];
+
+  function uiTextGroup(lang) {
+    return { title: '界面文案 · ' + lang.label, fields: [
+      { k: 'i18n.' + lang.code + '.nav.home', label: '导航 · 首页', type: 'text' },
+      { k: 'i18n.' + lang.code + '.nav.products', label: '导航 · 产品中心', type: 'text' },
+      { k: 'i18n.' + lang.code + '.nav.about', label: '导航 · 关于我们', type: 'text' },
+      { k: 'i18n.' + lang.code + '.nav.contact', label: '导航 · 联系我们', type: 'text' },
+      { k: 'i18n.' + lang.code + '.nav.quote', label: '导航按钮 · 获取报价', type: 'text', help: '页头右侧按钮，也用于产品卡片询价' },
+      { k: 'i18n.' + lang.code + '.footer.quick', label: '页脚 · 快速导航', type: 'text' },
+      { k: 'i18n.' + lang.code + '.footer.brands', label: '页脚 · 合作品牌', type: 'text' },
+      { k: 'i18n.' + lang.code + '.footer.contact', label: '页脚 · 联系方式', type: 'text' }
+    ] };
+  }
+
   var SETTINGS_GROUPS = [
     { title: '网站信息', fields: [
       { k: 'site_name', label: '网站名称', type: 'text' },
@@ -770,6 +789,8 @@
       { k: 'analytics.fb_pixel', label: 'Facebook Pixel ID', type: 'text' }
     ] }
   ];
+
+  UI_TEXT_LANGS.forEach(function (l) { SETTINGS_GROUPS.push(uiTextGroup(l)); });
 
   /* ================= 视图：询盘管理 ================= */
   var INQ_LABELS = {
@@ -1912,7 +1933,7 @@
     return '' +
       '<div class="page-head">' +
         '<div><h1>⚙️ 全局设置 <span class="en">Settings</span></h1>' +
-        '<div class="desc">网站名称、联系方式、社交账号、SEO 与统计代码，保存后全站生效。</div></div>' +
+        '<div class="desc">网站名称、联系方式、社交账号、SEO 与统计代码，以及页头导航/页脚三语界面文案。保存后全站生效。</div></div>' +
       '</div>' +
       '<div id="settings-form">' + body + '</div>' +
       '<div class="savebar">' +

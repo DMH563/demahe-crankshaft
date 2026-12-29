@@ -178,6 +178,7 @@ async function loadSiteSettings() {
 
 async function loadComponents() {
     const settings = await loadSiteSettings();
+    if (window.setI18nOverride) window.setI18nOverride(settings.i18n || {});
     const contact = settings.contact || {};
     const email = contact.email || 'demahe.henan@gmail.com';
     const phone = contact.phone || '+86 189 3785 1777';
