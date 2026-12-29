@@ -1,5 +1,6 @@
 {
-    "description":  "Reliable crankshafts for Nissan diesel and gasoline engines.",
-    "name":  "Nissan",
-    "slug":  "nissan"
+  "name": "Nissan",
+  "slug": "nissan",
+  "logo": "",
+  "description": "Nissan crankshafts manufactured by Demahe."
 }

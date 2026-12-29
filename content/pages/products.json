@@ -1,0 +1,23 @@
+{
+  "seo": {
+    "title": "Products - Demahe Crankshafts for Toyota, BMW, Nissan, Ford, VW",
+    "description": "Browse our complete catalog of premium crankshafts. 50+ models for Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi and more. Search by OEM, model, or vehicle.",
+    "keywords": "crankshaft catalog, Toyota crankshaft, BMW crankshaft, Nissan crankshaft, Ford crankshaft, diesel crankshaft, OEM crankshaft"
+  },
+  "banner": {
+    "title": "Our Products",
+    "subtitle": "Premium Quality Crankshafts for Global Automotive Brands"
+  },
+  "hot": {
+    "enabled": true,
+    "title": "Hot Selling Crankshafts",
+    "subtitle": "Ranked automatically by real customer views and quote requests",
+    "count": 6
+  },
+  "cta": {
+    "title": "Can't Find What You Need?",
+    "subtitle": "We have more models available. Send us your OEM number or engine model and we'll find the right crankshaft for you.",
+    "button_text": "Contact Us Now",
+    "button_link": "contact.html"
+  }
+}

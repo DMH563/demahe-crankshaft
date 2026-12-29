@@ -1,5 +1,6 @@
 {
-    "description":  "Reliable crankshafts for VW/Audi gasoline and diesel engines.",
-    "name":  "Volkswagen",
-    "slug":  "volkswagen"
+  "name": "Volkswagen",
+  "slug": "volkswagen",
+  "logo": "",
+  "description": "Volkswagen crankshafts manufactured by Demahe."
 }

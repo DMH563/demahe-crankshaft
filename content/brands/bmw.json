@@ -1,5 +1,6 @@
 {
-    "description":  "High-quality crankshafts for BMW gasoline and diesel engines.",
-    "name":  "BMW",
-    "slug":  "bmw"
+  "name": "BMW",
+  "slug": "bmw",
+  "logo": "",
+  "description": "BMW crankshafts manufactured by Demahe."
 }

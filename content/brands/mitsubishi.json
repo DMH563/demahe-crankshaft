@@ -1,5 +1,6 @@
 {
-    "description":  "Quality crankshafts for Mitsubishi engines - cars, SUVs, and pickups.",
-    "name":  "Mitsubishi",
-    "slug":  "mitsubishi"
+  "name": "Mitsubishi",
+  "slug": "mitsubishi",
+  "logo": "",
+  "description": "Mitsubishi crankshafts manufactured by Demahe."
 }

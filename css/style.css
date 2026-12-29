@@ -1496,3 +1496,121 @@ img {
 .form-success.active {
     display: block;
 }
+
+/* ============================================
+   Hot Products Board (auto statistics)
+   ============================================ */
+.hot-board {
+    padding: 70px 0 20px;
+    background: #fff;
+}
+
+.hot-board .section-title h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin: 14px auto 0;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+.hot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 34px;
+}
+
+.hot-card {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e6e9ef;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hot-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(26, 54, 93, 0.12);
+    border-color: rgba(26, 54, 93, 0.25);
+}
+
+.hot-rank {
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #f1f4f9;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hot-rank.top {
+    background: linear-gradient(135deg, var(--gold), #b7791f);
+    color: #fff;
+}
+
+.hot-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.hot-name {
+    font-size: 16px;
+    color: var(--primary);
+    margin: 4px 0 10px;
+    line-height: 1.35;
+}
+
+.hot-metrics {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12.5px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.hot-metrics i {
+    color: var(--primary-light);
+    margin-right: 4px;
+}
+
+.hot-level {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff3e6;
+    color: #c05621;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.hot-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: #eef1f6;
+    overflow: hidden;
+}
+
+.hot-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+@media (max-width: 992px) {
+    .hot-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .hot-grid { grid-template-columns: 1fr; }
+    .hot-board { padding: 50px 0 10px; }
+}

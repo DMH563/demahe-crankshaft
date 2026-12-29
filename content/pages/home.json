@@ -1,69 +1,55 @@
 {
-    "section1_content":  "With 19+ years of experience in the automotive parts industry, Demahe specializes in manufacturing and supplying high-quality crankshafts for passenger cars, commercial vehicles, and industrial engines. Our products are exported to over 50 countries worldwide.",
-    "cta_button_text":  "Request a Quote",
-    "features":  [
-                     {
-                         "icon":  "fa-cogs",
-                         "description":  "CNC machining with tolerance control up to 0.001mm",
-                         "title":  "Precision Manufacturing"
-                     },
-                     {
-                         "icon":  "fa-shield-halved",
-                         "description":  "9-step inspection process from raw materials to finished products",
-                         "title":  "Strict Quality Control"
-                     },
-                     {
-                         "icon":  "fa-truck-fast",
-                         "description":  "Large stock available, shipping within 3-7 days",
-                         "title":  "Fast Delivery"
-                     },
-                     {
-                         "icon":  "fa-tags",
-                         "description":  "Factory direct price, save 30% compared to dealers",
-                         "title":  "Competitive Pricing"
-                     },
-                     {
-                         "icon":  "fa-globe",
-                         "description":  "Export to 50+ countries via sea, air, and express",
-                         "title":  "Global Shipping"
-                     },
-                     {
-                         "icon":  "fa-headset",
-                         "description":  "24/7 technical support and after-sales service",
-                         "title":  "Professional Service"
-                     }
-                 ],
-    "cta_title":  "Ready to Get Started?",
-    "hero_subtitle":  "19+ years of expertise in engine crankshafts for 15+ global brands. OEM quality, competitive price, fast delivery.",
-    "hero_title":  "Premium Crankshaft Manufacturer",
-    "about_image":  "images/crankshaft-1.jpg",
-    "about_text":  "Founded in 2007 in Zhengzhou, China, Demahe (Henan) Power Technology Co., Ltd. is a leading manufacturer and supplier of engine crankshafts with 19+ years of experience. We specialize in crankshafts for Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi, Hyundai, Kia, Mercedes-Benz, Land Rover, Audi, GM, Buick, and Chevrolet engines.\n\nOur factory is equipped with advanced CNC machining centers, precision grinding machines, dynamic balancing equipment, heat treatment furnaces, and automated inspection stations. We have a professional engineering team dedicated to product development and quality improvement.\n\nAll our products are manufactured under strict quality control systems, ensuring each crankshaft meets OEM specifications. We provide one-stop service from product consultation, sample confirmation, mass production to after-sales support.",
-    "section1_title":  "Why Choose Demahe?",
-    "seo_title":  "Demahe - Premium Crankshaft Manufacturer | Toyota, BMW, Nissan, Ford, VW",
-    "cta_subtitle":  "Contact us today for a free quote. Our team will respond within 24 hours.",
-    "hero_slides":  [
-                        {
-                            "title":  "Premium Crankshafts for 15+ Brands",
-                            "button_link":  "/products.html",
-                            "button_text":  "View Products",
-                            "subtitle":  "Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi and more",
-                            "image":  "images/crankshaft-1.jpg"
-                        },
-                        {
-                            "title":  "19+ Years of Manufacturing Expertise",
-                            "button_link":  "/about.html",
-                            "button_text":  "About Us",
-                            "subtitle":  "Precision engineering, strict quality control, global shipping",
-                            "image":  "images/crankshaft-2.jpg"
-                        },
-                        {
-                            "title":  "OEM Quality, Competitive Price",
-                            "button_link":  "/contact.html",
-                            "button_text":  "Get a Quote",
-                            "subtitle":  "Request a free quote within 24 hours",
-                            "image":  "images/crankshaft-3.jpg"
-                        }
-                    ],
-    "seo_description":  "Demahe (Henan) Power Technology Co., Ltd. - 19+ years of experience in manufacturing high quality crankshafts for Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi and more. OEM quality, competitive price.",
-    "about_title":  "About Demahe (Henan) Power Technology"
+  "seo": {
+    "title": "Demahe - Premium Crankshaft Manufacturer | Toyota, BMW, Nissan, Ford, VW",
+    "description": "Demahe (Henan) Power Technology Co., Ltd. - 19+ years of experience in manufacturing high quality crankshafts for Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi and more.",
+    "keywords": "crankshaft, engine parts, auto parts, Toyota crankshaft, BMW crankshaft, Nissan crankshaft, Ford crankshaft, diesel crankshaft, forged crankshaft"
+  },
+  "hero": {
+    "title": "Premium Quality <span>Crankshafts</span> for Global Automotive Brands",
+    "subtitle": "19+ years of manufacturing expertise. 50+ models covering Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi and more. OEM quality at competitive prices.",
+    "primary_text": "View Products",
+    "primary_link": "products.html",
+    "secondary_text": "Request Quote",
+    "secondary_link": "contact.html",
+    "image": "images/crankshaft-1.jpg"
+  },
+  "stats": [
+    { "number": "19", "suffix": "+", "label": "Years Experience" },
+    { "number": "50", "suffix": "+", "label": "Product Models" },
+    { "number": "15", "suffix": "+", "label": "Brands Served" },
+    { "number": "100", "suffix": "%", "label": "Quality Guaranteed" }
+  ],
+  "featured": {
+    "title": "Featured Crankshafts",
+    "subtitle": "Our most popular crankshaft models trusted by customers worldwide",
+    "count": 6
+  },
+  "features": {
+    "title": "Why Choose Demahe",
+    "subtitle": "We are committed to providing the highest quality crankshafts and excellent service",
+    "items": [
+      { "icon": "fas fa-industry", "title": "Professional Expertise", "description": "19+ years focused exclusively on crankshaft manufacturing. Deep expertise in engine parts and automotive applications." },
+      { "icon": "fas fa-certificate", "title": "Quality Assurance", "description": "Strict quality control from raw material inspection to final testing. Every crankshaft meets OEM specifications." },
+      { "icon": "fas fa-shipping-fast", "title": "Fast Delivery", "description": "Adequate stock for popular models. Samples shipped within 3-5 days. Bulk orders delivered on time." },
+      { "icon": "fas fa-tags", "title": "Competitive Pricing", "description": "Factory-direct pricing with no middlemen. Volume discounts available for wholesale and distributors." },
+      { "icon": "fas fa-cogs", "title": "Technical Support", "description": "Professional engineering team provides technical consultation and custom solution development." },
+      { "icon": "fas fa-headset", "title": "Customer Service", "description": "Dedicated sales team responds within 24 hours. After-sales support ensures your satisfaction." }
+    ]
+  },
+  "about": {
+    "title": "About Demahe Power Technology",
+    "paragraphs": "Founded in 2007 in Zhengzhou, China, Demahe (Henan) Power Technology Co., Ltd. is a leading manufacturer specializing in automotive engine crankshafts.\n\nWith 19+ years of experience, we supply high-quality crankshafts for Toyota, BMW, Nissan, Ford, Volkswagen, Mazda, Isuzu, Mitsubishi and other global brands. Our products are trusted by customers in over 50 countries.",
+    "bullets": "OEM Quality Standards\nAdvanced CNC Equipment\nRigorous Quality Testing\nGlobal Shipping",
+    "image": "images/crankshaft-2.jpg",
+    "badge_number": "19+",
+    "badge_label": "Years of Excellence",
+    "button_text": "Learn More About Us",
+    "button_link": "about.html"
+  },
+  "cta": {
+    "title": "Ready to Find Your Perfect Crankshaft?",
+    "subtitle": "Get a free quote today and experience the Demahe difference",
+    "button_text": "Get a Free Quote",
+    "button_link": "contact.html"
+  }
 }

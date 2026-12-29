@@ -10,6 +10,13 @@ let searchQuery = '';
 let displayedCount = 9;
 const ITEMS_PER_PAGE = 9;
 
+function slugifyProduct(p) {
+    return String(`${p.brand || ''}-${p.model || p.name || ''}`)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
 // Initialize products page
 document.addEventListener('DOMContentLoaded', function() {
     loadProducts();
@@ -48,7 +55,7 @@ async function loadProducts() {
         });
         
         const products = await Promise.all(productPromises);
-        allProducts = products.filter(p => p !== null);
+        allProducts = products.filter(p => p !== null && p.published !== false);
         
         if (allProducts.length === 0) {
             throw new Error('No products loaded from CMS');
@@ -62,7 +69,8 @@ async function loadProducts() {
         try {
             const response = await fetch('data/products.json');
             if (!response.ok) throw new Error('Fallback file not found');
-            allProducts = await response.json();
+            allProducts = (await response.json()).filter(p => p.published !== false);
+            allProducts.forEach(p => { if (!p.slug) p.slug = slugifyProduct(p); });
             console.log(`Loaded ${allProducts.length} products from fallback JSON`);
         } catch (e) {
             console.error('All product loading methods failed:', e);
@@ -70,6 +78,7 @@ async function loadProducts() {
         }
     }
     
+    window.allProducts = allProducts;
     filteredProducts = [...allProducts];
     
     // Initialize brand filters
@@ -211,7 +220,7 @@ function renderProducts() {
                     <p class="product-oem">OEM: ${product.oem}</p>
                     <p class="product-engine">🔧 ${product.engine}</p>
                     <div class="product-actions">
-                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); window.location.href='contact.html?product=${encodeURIComponent(product.name)}&oem=${product.oem}'">
+                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); trackAndQuote(${product.id})">
                             <i class="fas fa-envelope"></i>
                             Get Quote
                         </button>
@@ -257,6 +266,8 @@ function loadMore() {
 function openProductModal(productId) {
     const product = allProducts.find(p => p.id === productId);
     if (!product) return;
+
+    if (window.DemaheTrack) window.DemaheTrack.view(product);
     
     const modalHtml = `
         <div class="modal-overlay active" onclick="closeModal(event)">
@@ -302,7 +313,7 @@ function openProductModal(productId) {
                         <p class="modal-description">${product.description || product.excerpt || ''}</p>
                         
                         <div style="display: flex; gap: 10px; margin-top: 20px;">
-                            <a href="contact.html?product=${encodeURIComponent(product.name)}&oem=${product.oem}" class="btn btn-primary" style="flex:1;">
+                            <a href="contact.html?product=${encodeURIComponent(product.name)}&oem=${product.oem}" onclick="if(window.DemaheTrack) window.DemaheTrack.quote(allProducts.find(p => p.id === ${product.id}))" class="btn btn-primary" style="flex:1;">
                                 <i class="fas fa-envelope"></i>
                                 Get Quote
                             </a>
@@ -352,12 +363,13 @@ function renderFeaturedProducts(containerId, count = 6) {
     const container = document.getElementById(containerId);
     if (!container || allProducts.length === 0) return;
     
-    const featured = allProducts.filter(p => p.featured).slice(0, count);
+    let featured = allProducts.filter(p => p.featured).slice(0, count);
+    if (featured.length === 0) featured = allProducts.slice(0, count);
     
     let html = '';
     featured.forEach(product => {
         html += `
-            <div class="product-card" onclick="window.location.href='products.html?brand=${product.brand}'">
+            <div class="product-card" onclick="window.location.href='products.html?brand=${encodeURIComponent(product.brand)}'">
                 <div class="product-image">
                     <img src="${product.image}" alt="${product.name}" loading="lazy">
                     <span class="product-badge">Featured</span>
@@ -367,6 +379,12 @@ function renderFeaturedProducts(containerId, count = 6) {
                     <h3 class="product-name">${product.name}</h3>
                     <p class="product-oem">OEM: ${product.oem}</p>
                     <p class="product-engine">🔧 ${product.engine}</p>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); trackAndQuote(${product.id})">
+                            <i class="fas fa-envelope"></i>
+                            Get Quote
+                        </button>
+                    </div>
                 </div>
             </div>
         `;

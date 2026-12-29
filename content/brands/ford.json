@@ -1,5 +1,6 @@
 {
-    "description":  "Durable crankshafts for Ford commercial and passenger vehicles.",
-    "name":  "Ford",
-    "slug":  "ford"
+  "name": "Ford",
+  "slug": "ford",
+  "logo": "",
+  "description": "Ford crankshafts manufactured by Demahe."
 }

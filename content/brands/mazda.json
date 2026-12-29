@@ -1,5 +1,6 @@
 {
-    "description":  "Quality crankshafts for Mazda gasoline and diesel engines.",
-    "name":  "Mazda",
-    "slug":  "mazda"
+  "name": "Mazda",
+  "slug": "mazda",
+  "logo": "",
+  "description": "Mazda crankshafts manufactured by Demahe."
 }

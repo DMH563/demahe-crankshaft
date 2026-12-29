@@ -1,5 +1,6 @@
 {
-    "description":  "Heavy-duty crankshafts for Isuzu diesel truck engines.",
-    "name":  "Isuzu",
-    "slug":  "isuzu"
+  "name": "Isuzu",
+  "slug": "isuzu",
+  "logo": "",
+  "description": "Isuzu crankshafts manufactured by Demahe."
 }

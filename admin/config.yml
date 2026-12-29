@@ -10,166 +10,418 @@ display_url: https://spiffy-banoffee-7d1fe5.netlify.app
 logo_url: /images/logo.png
 
 collections:
+  # ==================== 1. 产品管理 ====================
   - name: "products"
-    label: "Products"
+    label: "产品管理 Products"
+    label_singular: "产品"
+    description: "上架/下架产品、修改图片与参数。取消勾选「上架」即从前台隐藏。"
     folder: "content/products"
     create: true
-    slug: "{{slug}}"
-    extension: "json"
+    slug: "{{brand}}-{{model}}"
+    media_folder: ""
+    public_folder: ""
     format: "json"
-    identifier_field: "name"
-    summary: "{{brand}} - {{name}}"
     sortable_fields: ["brand", "name", "date"]
     view_filters:
-      - label: "Featured"
+      - label: "已上架"
+        field: published
+        pattern: "true"
+      - label: "已下架"
+        field: published
+        pattern: "false"
+      - label: "推荐产品"
         field: featured
         pattern: "true"
+      - label: "Toyota"
+        field: brand
+        pattern: "Toyota"
+      - label: "BMW"
+        field: brand
+        pattern: "BMW"
+      - label: "Nissan"
+        field: brand
+        pattern: "Nissan"
     fields:
-      - { label: "Product Name", name: "name", widget: "string" }
-      - { label: "Brand", name: "brand", widget: "string" }
-      - { label: "Model", name: "model", widget: "string" }
-      - { label: "OEM Number", name: "oem", widget: "string" }
-      - { label: "Engine", name: "engine", widget: "string" }
-      - { label: "Fits Vehicles", name: "fits", widget: "string" }
-      - { label: "Category", name: "category", widget: "select", options: ["Passenger Car", "Commercial Vehicle", "Industrial", "Performance"] }
-      - { label: "Featured", name: "featured", widget: "boolean", default: false }
-      - { label: "Product Image", name: "image", widget: "image", default: "/images/crankshaft-1.jpg" }
-      - { label: "Material", name: "material", widget: "select", options: ["Cast Iron", "Forged Steel", "Billet Steel", "Ductile Iron"] }
-      - { label: "Process", name: "process", widget: "string", default: "CNC Machining" }
-      - { label: "Surface Treatment", name: "surface", widget: "select", options: ["Nitriding", "Induction Hardening", "Shot Peening", "Polished"] }
-      - { label: "Short Description", name: "excerpt", widget: "text" }
-      - { label: "Full Description", name: "description", widget: "markdown" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-      - label: "SEO"
-        name: "seo"
-        widget: "object"
-        collapsed: true
-        fields:
-          - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
-          - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
+      - { label: "产品名称", name: "name", widget: "string", hint: "例如 M57 Crankshaft" }
+      - { label: "品牌", name: "brand", widget: "select", options: ["Toyota", "BMW", "Nissan", "Ford", "Isuzu", "Mitsubishi", "Mercedes-Benz", "Volkswagen", "Mazda", "Hyundai", "Kia", "Land Rover", "Audi", "GM", "Buick", "Chevrolet"], hint: "下拉选择，避免手输错误" }
+      - { label: "型号", name: "model", widget: "string" }
+      - { label: "OEM 号", name: "oem", widget: "string", required: false }
+      - { label: "发动机", name: "engine", widget: "string", required: false }
+      - { label: "适配车型", name: "fits", widget: "string", required: false }
+      - { label: "分类", name: "category", widget: "select", options: ["Crankshaft", "Connecting Rod", "Engine Parts", "Other"], default: "Crankshaft" }
+      - { label: "上架", name: "published", widget: "boolean", default: true, hint: "关闭后产品不在前台展示" }
+      - { label: "首页推荐", name: "featured", widget: "boolean", default: false, hint: "勾选后出现在首页「推荐产品区」" }
+      - { label: "产品主图", name: "image", widget: "image" }
+      - label: "产品图集"
+        name: "gallery"
+        widget: "list"
+        required: false
+        field: { label: "图片", name: "image", widget: "image" }
+      - { label: "材质", name: "material", widget: "string", required: false }
+      - { label: "工艺", name: "process", widget: "string", required: false }
+      - { label: "表面处理", name: "surface", widget: "string", required: false }
+      - { label: "简短描述", name: "excerpt", widget: "text", required: false, hint: "用于列表与产品卡片" }
+      - { label: "详细介绍", name: "description", widget: "markdown", required: false }
+      - { label: "SEO 标题", name: "seo_title", widget: "string", required: false }
+      - { label: "SEO 描述", name: "seo_description", widget: "text", required: false }
+      - { label: "上架日期", name: "date", widget: "datetime" }
 
+  # ==================== 2. 品牌管理 ====================
   - name: "brands"
-    label: "Brands"
+    label: "品牌管理 Brands"
+    label_singular: "品牌"
+    description: "品牌下拉选项来自产品中的品牌字段；此模块用于维护品牌 Logo 与介绍。"
     folder: "content/brands"
     create: true
     slug: "{{slug}}"
-    extension: "json"
     format: "json"
-    identifier_field: "name"
-    summary: "{{name}}"
     fields:
-      - { label: "Brand Name", name: "name", widget: "string" }
-      - { label: "Slug", name: "slug", widget: "string" }
-      - { label: "Logo", name: "logo", widget: "image", required: false }
-      - { label: "Description", name: "description", widget: "text" }
+      - { label: "品牌名称", name: "name", widget: "string" }
+      - { label: "标识 Slug", name: "slug", widget: "string", hint: "小写英文，例如 toyota" }
+      - { label: "品牌 Logo", name: "logo", widget: "image", required: false }
+      - { label: "品牌介绍", name: "description", widget: "text", required: false }
 
+  # ==================== 3. 内容管理 · 页面管理 ====================
   - name: "pages"
-    label: "Pages"
+    label: "页面管理 Pages"
+    description: "管理前台每个页面的全部内容版块，修改后自动发布。"
     files:
-      - name: "home"
-        label: "Home Page"
+      # ---------- 首页 ----------
+      - label: "首页 Home"
+        name: "home"
         file: "content/pages/home.json"
         fields:
-          - { label: "Hero Title", name: "hero_title", widget: "string" }
-          - { label: "Hero Subtitle", name: "hero_subtitle", widget: "text" }
-          - label: "Hero Slides"
-            name: "hero_slides"
-            widget: "list"
+          - label: "SEO 设置"
+            name: "seo"
+            widget: "object"
+            collapsed: true
             fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Subtitle", name: "subtitle", widget: "text" }
-              - { label: "Image", name: "image", widget: "image" }
-              - { label: "Button Text", name: "button_text", widget: "string" }
-              - { label: "Button Link", name: "button_link", widget: "string" }
-          - { label: "Section 1 Title", name: "section1_title", widget: "string" }
-          - { label: "Section 1 Content", name: "section1_content", widget: "text" }
-          - label: "Features"
-            name: "features"
-            widget: "list"
-            fields:
-              - { label: "Icon (fa-xxx)", name: "icon", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-          - { label: "About Section Title", name: "about_title", widget: "string" }
-          - { label: "About Section Text", name: "about_text", widget: "markdown" }
-          - { label: "About Section Image", name: "about_image", widget: "image" }
-          - { label: "CTA Title", name: "cta_title", widget: "string" }
-          - { label: "CTA Subtitle", name: "cta_subtitle", widget: "text" }
-          - { label: "CTA Button Text", name: "cta_button_text", widget: "string" }
-          - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
-          - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
+              - { label: "页面标题", name: "title", widget: "string" }
+              - { label: "页面描述", name: "description", widget: "text" }
+              - { label: "关键词", name: "keywords", widget: "string", required: false }
 
-      - name: "about"
-        label: "About Page"
-        file: "content/pages/about.json"
-        fields:
-          - { label: "Page Title", name: "title", widget: "string" }
-          - { label: "Subtitle", name: "subtitle", widget: "string" }
-          - { label: "Overview Title", name: "overview_title", widget: "string" }
-          - { label: "Overview Content", name: "overview_content", widget: "markdown" }
-          - label: "Stats"
+          - label: "版块 1 · 首屏 Banner"
+            name: "hero"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "主标题", name: "title", widget: "string", hint: "支持 HTML，例如用 <span> 高亮关键词" }
+              - { label: "副标题", name: "subtitle", widget: "text" }
+              - { label: "主按钮文字", name: "primary_text", widget: "string" }
+              - { label: "主按钮链接", name: "primary_link", widget: "string" }
+              - { label: "次按钮文字", name: "secondary_text", widget: "string" }
+              - { label: "次按钮链接", name: "secondary_link", widget: "string" }
+              - { label: "首屏图片", name: "image", widget: "image" }
+
+          - label: "版块 2 · 数据指标"
             name: "stats"
             widget: "list"
+            summary: "{{fields.number}}{{fields.suffix}} · {{fields.label}}"
             fields:
-              - { label: "Number", name: "number", widget: "string" }
-              - { label: "Label", name: "label", widget: "string" }
-          - { label: "Core Business Title", name: "core_title", widget: "string" }
-          - { label: "Core Business Content", name: "core_content", widget: "markdown" }
-          - label: "Factory Capabilities"
-            name: "factory"
-            widget: "list"
-            fields:
-              - { label: "Icon (fa-xxx)", name: "icon", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-          - label: "Engineering"
-            name: "engineering"
-            widget: "list"
-            fields:
-              - { label: "Icon (fa-xxx)", name: "icon", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-          - label: "Quality Control Steps"
-            name: "quality_steps"
-            widget: "list"
-            fields:
-              - { label: "Step Number", name: "step", widget: "number", value_type: "int" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text" }
-          - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
-          - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
+              - { label: "数字", name: "number", widget: "string", hint: "只填数字，例如 19" }
+              - { label: "后缀", name: "suffix", widget: "string", hint: "例如 + 或 %" }
+              - { label: "说明文字", name: "label", widget: "string" }
 
-      - name: "contact"
-        label: "Contact Page"
+          - label: "版块 3 · 推荐产品区"
+            name: "featured"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "区块标题", name: "title", widget: "string" }
+              - { label: "区块副标题", name: "subtitle", widget: "text" }
+              - { label: "显示数量", name: "count", widget: "number", default: 6, value_type: "int", min: 3, max: 12, hint: "取自产品管理中勾选「首页推荐」的产品" }
+
+          - label: "版块 4 · 特色优势"
+            name: "features"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "区块标题", name: "title", widget: "string" }
+              - { label: "区块副标题", name: "subtitle", widget: "text" }
+              - label: "优势卡片"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "图标", name: "icon", widget: "string", hint: "Font Awesome 类名，例如 fas fa-industry" }
+                  - { label: "标题", name: "title", widget: "string" }
+                  - { label: "描述", name: "description", widget: "text" }
+
+          - label: "版块 5 · 公司简介"
+            name: "about"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "正文段落", name: "paragraphs", widget: "text", hint: "段落之间空一行" }
+              - { label: "要点列表", name: "bullets", widget: "text", hint: "每行一条" }
+              - { label: "图片", name: "image", widget: "image" }
+              - { label: "角标数字", name: "badge_number", widget: "string" }
+              - { label: "角标文字", name: "badge_label", widget: "string" }
+              - { label: "按钮文字", name: "button_text", widget: "string" }
+              - { label: "按钮链接", name: "button_link", widget: "string" }
+
+          - label: "版块 6 · 底部转化区"
+            name: "cta"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "副标题", name: "subtitle", widget: "text" }
+              - { label: "按钮文字", name: "button_text", widget: "string" }
+              - { label: "按钮链接", name: "button_link", widget: "string" }
+
+      # ---------- 关于页 ----------
+      - label: "关于页 About"
+        name: "about"
+        file: "content/pages/about.json"
+        fields:
+          - label: "SEO 设置"
+            name: "seo"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "页面标题", name: "title", widget: "string" }
+              - { label: "页面描述", name: "description", widget: "text" }
+              - { label: "关键词", name: "keywords", widget: "string", required: false }
+
+          - label: "版块 1 · 页面横幅"
+            name: "banner"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "副标题", name: "subtitle", widget: "text" }
+
+          - label: "版块 2 · 公司概况"
+            name: "overview"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "正文段落", name: "paragraphs", widget: "text", hint: "段落之间空一行" }
+              - { label: "配图", name: "image", widget: "image" }
+
+          - label: "版块 3 · 数据指标"
+            name: "stats"
+            widget: "list"
+            summary: "{{fields.number}}{{fields.suffix}} · {{fields.label}}"
+            fields:
+              - { label: "数字", name: "number", widget: "string" }
+              - { label: "后缀", name: "suffix", widget: "string" }
+              - { label: "说明文字", name: "label", widget: "string" }
+
+          - label: "版块 4 · 核心业务"
+            name: "core"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "区块标题", name: "title", widget: "string" }
+              - { label: "区块副标题", name: "subtitle", widget: "text" }
+              - { label: "小标题", name: "heading", widget: "string" }
+              - { label: "正文段落", name: "paragraphs", widget: "text", hint: "段落之间空一行" }
+              - { label: "要点列表", name: "bullets", widget: "text", hint: "每行一条" }
+              - { label: "配图", name: "image", widget: "image" }
+
+          - label: "版块 5 · 工厂能力"
+            name: "factory"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "区块标题", name: "title", widget: "string" }
+              - { label: "区块副标题", name: "subtitle", widget: "text" }
+              - label: "能力卡片"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "图标", name: "icon", widget: "string", hint: "Font Awesome 类名" }
+                  - { label: "标题", name: "title", widget: "string" }
+                  - { label: "描述", name: "description", widget: "text" }
+
+          - label: "版块 6 · 工程技术"
+            name: "engineering"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "区块标题", name: "title", widget: "string" }
+              - { label: "区块副标题", name: "subtitle", widget: "text" }
+              - label: "技术卡片"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "图标", name: "icon", widget: "string", hint: "Font Awesome 类名" }
+                  - { label: "标题", name: "title", widget: "string" }
+                  - { label: "描述", name: "description", widget: "text" }
+
+          - label: "版块 7 · 质量管控"
+            name: "quality"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "区块标题", name: "title", widget: "string" }
+              - { label: "区块副标题", name: "subtitle", widget: "text" }
+              - label: "质检步骤"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "标题", name: "title", widget: "string" }
+                  - { label: "描述", name: "description", widget: "text" }
+
+          - label: "版块 8 · 底部转化区"
+            name: "cta"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "副标题", name: "subtitle", widget: "text" }
+              - { label: "按钮文字", name: "button_text", widget: "string" }
+              - { label: "按钮链接", name: "button_link", widget: "string" }
+
+      # ---------- 联系页 ----------
+      - label: "联系页 Contact"
+        name: "contact"
         file: "content/pages/contact.json"
         fields:
-          - { label: "Page Title", name: "title", widget: "string" }
-          - { label: "Subtitle", name: "subtitle", widget: "string" }
-          - { label: "Form Title", name: "form_title", widget: "string" }
-          - { label: "Form Subtitle", name: "form_subtitle", widget: "text" }
-          - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
-          - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
+          - label: "SEO 设置"
+            name: "seo"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "页面标题", name: "title", widget: "string" }
+              - { label: "页面描述", name: "description", widget: "text" }
+              - { label: "关键词", name: "keywords", widget: "string", required: false }
 
+          - label: "版块 1 · 页面横幅"
+            name: "banner"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "副标题", name: "subtitle", widget: "text" }
+
+          - label: "版块 2 · 联系方式"
+            name: "info"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "区块标题", name: "title", widget: "string" }
+              - label: "联系条目"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "图标", name: "icon", widget: "string", hint: "Font Awesome 类名" }
+                  - { label: "标题", name: "label", widget: "string" }
+                  - { label: "内容", name: "text", widget: "text", hint: "多行可直接换行" }
+                  - { label: "链接文字", name: "link_text", widget: "string", required: false }
+                  - { label: "链接地址", name: "link_url", widget: "string", required: false }
+
+          - label: "版块 3 · 询盘表单"
+            name: "form"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "副标题", name: "subtitle", widget: "text" }
+              - { label: "提交成功标题", name: "success_title", widget: "string" }
+              - { label: "提交成功说明", name: "success_text", widget: "text" }
+
+          - label: "版块 4 · 合作流程"
+            name: "process"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "区块标题", name: "title", widget: "string" }
+              - label: "流程步骤"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "图标", name: "icon", widget: "string", hint: "Font Awesome 类名" }
+                  - { label: "标题", name: "title", widget: "string" }
+                  - { label: "描述", name: "description", widget: "text" }
+
+      # ---------- 产品页 ----------
+      - label: "产品页 Products"
+        name: "products-page"
+        file: "content/pages/products.json"
+        fields:
+          - label: "SEO 设置"
+            name: "seo"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "页面标题", name: "title", widget: "string" }
+              - { label: "页面描述", name: "description", widget: "text" }
+              - { label: "关键词", name: "keywords", widget: "string", required: false }
+
+          - label: "版块 1 · 页面横幅"
+            name: "banner"
+            widget: "object"
+            collapsed: false
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "副标题", name: "subtitle", widget: "text" }
+
+          - label: "版块 2 · 爆款热销榜（自动统计）"
+            name: "hot"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "显示该版块", name: "enabled", widget: "boolean", default: true, hint: "数据来自产品浏览与询价点击的自动统计，无需手动录入" }
+              - { label: "区块标题", name: "title", widget: "string" }
+              - { label: "区块副标题", name: "subtitle", widget: "text" }
+              - { label: "显示数量", name: "count", widget: "number", default: 6, value_type: "int", min: 3, max: 12 }
+
+          - label: "版块 3 · 底部转化区"
+            name: "cta"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "副标题", name: "subtitle", widget: "text" }
+              - { label: "按钮文字", name: "button_text", widget: "string" }
+              - { label: "按钮链接", name: "button_link", widget: "string" }
+
+  # ==================== 4. 新闻（可选） ====================
+  - name: "news"
+    label: "新闻 News"
+    label_singular: "新闻"
+    folder: "content/news"
+    create: true
+    slug: "{{slug}}"
+    format: "json"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "封面图", name: "image", widget: "image", required: false }
+      - { label: "摘要", name: "excerpt", widget: "text", required: false }
+      - { label: "正文", name: "body", widget: "markdown" }
+      - { label: "发布日期", name: "date", widget: "datetime" }
+
+  # ==================== 5. 全局设置 ====================
   - name: "settings"
-    label: "Settings"
+    label: "全局设置 Settings"
     files:
-      - name: "global"
-        label: "Global Settings"
+      - label: "网站设置"
+        name: "global"
         file: "content/settings/global.json"
         fields:
-          - { label: "Site Name", name: "site_name", widget: "string" }
-          - { label: "Site Description", name: "site_description", widget: "text" }
+          - { label: "网站名称", name: "site_name", widget: "string" }
+          - { label: "网站描述", name: "site_description", widget: "text" }
           - { label: "Logo", name: "logo", widget: "image", required: false }
-          - label: "Contact Information"
+          - label: "联系方式"
             name: "contact"
             widget: "object"
             fields:
-              - { label: "Email", name: "email", widget: "string" }
-              - { label: "Phone", name: "phone", widget: "string" }
+              - { label: "邮箱", name: "email", widget: "string" }
+              - { label: "电话", name: "phone", widget: "string" }
               - { label: "WhatsApp", name: "whatsapp", widget: "string" }
-              - { label: "Address", name: "address", widget: "text" }
-              - { label: "Working Hours", name: "working_hours", widget: "string", required: false }
-          - label: "Social Media"
+              - { label: "地址", name: "address", widget: "text" }
+              - { label: "工作时间", name: "working_hours", widget: "string" }
+          - label: "社交媒体"
             name: "social"
             widget: "object"
             collapsed: true
@@ -179,15 +431,15 @@ collections:
               - { label: "Twitter", name: "twitter", widget: "string", required: false }
               - { label: "YouTube", name: "youtube", widget: "string", required: false }
               - { label: "Instagram", name: "instagram", widget: "string", required: false }
-          - label: "SEO Defaults"
+          - label: "SEO"
             name: "seo"
             widget: "object"
             collapsed: true
             fields:
-              - { label: "Home Title", name: "home_title", widget: "string", required: false }
-              - { label: "Home Description", name: "home_description", widget: "text", required: false }
-              - { label: "Keywords", name: "keywords", widget: "string", required: false }
-          - label: "Analytics"
+              - { label: "首页标题", name: "home_title", widget: "string" }
+              - { label: "首页描述", name: "home_description", widget: "text" }
+              - { label: "关键词", name: "keywords", widget: "string" }
+          - label: "统计与广告"
             name: "analytics"
             widget: "object"
             collapsed: true

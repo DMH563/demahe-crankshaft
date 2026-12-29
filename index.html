@@ -222,13 +222,15 @@
     <!-- Scripts -->
     <script src="js/main.js"></script>
     <script src="js/products.js"></script>
+    <script src="js/cms.js"></script>
+    <script src="js/tracking.js"></script>
     <script>
         // Load featured products after page loads
         document.addEventListener('DOMContentLoaded', function() {
             // Wait for products data to load
             const checkProducts = setInterval(() => {
                 if (typeof allProducts !== 'undefined' && allProducts.length > 0) {
-                    renderFeaturedProducts('featured-products', 6);
+                    renderFeaturedProducts('featured-products', window.CMS_HOME_FEATURED_COUNT || 6);
                     clearInterval(checkProducts);
                 }
             }, 100);
